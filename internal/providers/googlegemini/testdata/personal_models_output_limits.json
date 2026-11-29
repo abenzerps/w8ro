@@ -1,0 +1,18 @@
+{
+  "models": {
+    "gemini-4-hydrogen-xhigh": {
+      "apiProvider": "API_PROVIDER_GOOGLE_GEMINI",
+      "maxTokens": 1048576,
+      "maxOutputTokens": 262144
+    },
+    "gpt-oss-120b-medium": {
+      "apiProvider": "API_PROVIDER_OPENAI",
+      "maxTokens": 131072,
+      "maxOutputTokens": 32768
+    },
+    "gemini-unknown-output": {
+      "apiProvider": "API_PROVIDER_GOOGLE_GEMINI",
+      "maxTokens": 2048
+    }
+  }
+}

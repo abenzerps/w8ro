@@ -1,0 +1,39 @@
+mode: dark
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ✓ Kept v1.4.2 and left the background service running
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ✓ Kept v1.4.2 and left the background service running
+  ✗ The download is damaged. Retry 'w8ro update'. (checksum_mismatch)
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 → v1.5.0 · update[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 → v1.5.0 · update[m
+  [38;2;27;113;76m✓[m Kept v1.4.2 and left the background service running
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 → v1.5.0 · update[m
+  [38;2;27;113;76m✓[m Kept v1.4.2 and left the background service running
+  [38;2;151;38;34m✗[m The download is damaged. Retry 'w8ro update'. (checksum_mismatch)
+mode: nocolor
+w8ro v1.4.2 → v1.5.0 · update
+---
+w8ro v1.4.2 → v1.5.0 · update
+  ✓ Kept v1.4.2 and left the background service running
+---
+w8ro v1.4.2 → v1.5.0 · update
+  ✓ Kept v1.4.2 and left the background service running
+  ✗ The download is damaged. Retry 'w8ro update'. (checksum_mismatch)
+mode: ascii
+[1mw8ro[m v1.4.2 -> v1.5.0 - update
+---
+[1mw8ro[m v1.4.2 -> v1.5.0 - update
+  [ok] Kept v1.4.2 and left the background service running
+---
+[1mw8ro[m v1.4.2 -> v1.5.0 - update
+  [ok] Kept v1.4.2 and left the background service running
+  [x] The download is damaged. Retry 'w8ro update'. (checksum_mismatch)
+mode: plain
+w8ro update: Kept v1.4.2 and left the background service running
+w8ro update: error: The download is damaged. Retry 'w8ro update'. (checksum_mismatch)

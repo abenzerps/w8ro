@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "content": "SENTINEL_USER_CONTENT",
+      "role": "user"
+    }
+  ],
+  "model": "SENTINEL_HOST_MODEL",
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  }
+}

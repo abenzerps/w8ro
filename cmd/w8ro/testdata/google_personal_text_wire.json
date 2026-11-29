@@ -1,0 +1,1 @@
+{"requestId":"agent/803c5a9d-0ba7-4fde-81a4-c90323719eea","userAgent":"antigravity","requestType":"agent","model":"gemini-harness","project":"sentinel-harness-project","request":{"contents":[{"role":"user","parts":[{"text":"Text only \u003c\u0026\u003e."}]}],"generationConfig":{},"sessionId":"-2688981203073846750"}}

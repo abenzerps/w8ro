@@ -1,0 +1,42 @@
+mode: dark
+[1mw8ro[m v1.4.2 · uninstall --purge
+---
+[1mw8ro[m v1.4.2 · uninstall --purge
+  ✓ Disconnected Hermes and OpenCode
+---
+[1mw8ro[m v1.4.2 · uninstall --purge
+  ✓ Disconnected Hermes and OpenCode
+  ✓ Removed the background service
+---
+[1mw8ro[m v1.4.2 · uninstall --purge
+  ✓ Disconnected Hermes and OpenCode
+  ✓ Removed the background service
+  ✓ Removed accounts and settings in ~/.w8ro
+---
+[1mw8ro[m v1.4.2 · uninstall --purge
+  ✓ Disconnected Hermes and OpenCode
+  ✓ Removed the background service
+  ✓ Removed accounts and settings in ~/.w8ro
+  ! Deleting local data does not revoke Google's authorization.
+---
+[1mw8ro[m v1.4.2 · uninstall --purge
+  ✓ Disconnected Hermes and OpenCode
+  ✓ Removed the background service
+  ✓ Removed accounts and settings in ~/.w8ro
+  ! Deleting local data does not revoke Google's authorization.
+  ✓ Removed the PATH block from ~/.zshrc
+---
+[1mw8ro[m v1.4.2 · uninstall --purge
+  ✓ Disconnected Hermes and OpenCode
+  ✓ Removed the background service
+  ✓ Removed accounts and settings in ~/.w8ro
+  ! Deleting local data does not revoke Google's authorization.
+  ✓ Removed the PATH block from ~/.zshrc
+  ✓ Removed the binary at ~/.local/bin/w8ro
+mode: plain
+w8ro uninstall --purge: Disconnected Hermes and OpenCode
+w8ro uninstall --purge: Removed the background service
+w8ro uninstall --purge: Removed accounts and settings in ~/.w8ro
+w8ro uninstall --purge: warning: Deleting local data does not revoke Google's authorization.
+w8ro uninstall --purge: Removed the PATH block from ~/.zshrc
+w8ro uninstall --purge: Removed the binary at ~/.local/bin/w8ro

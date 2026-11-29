@@ -1,0 +1,38 @@
+mode: dark
+[1mw8ro[m v1.4.2 · update
+---
+[1mw8ro[m v1.4.2 · update
+  ✗ Your computer's date and time may be wrong. Check them, then retry.…
+---
+[1mw8ro[m v1.4.2 · update
+  ✗ Your computer's date and time may be wrong. Check them, then retry.
+    (clock_skew)
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+  [38;2;151;38;34m✗[m Your computer's date and time may be wrong. Check them, then retry.…
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+  [38;2;151;38;34m✗[m Your computer's date and time may be wrong. Check them, then retry.
+    (clock_skew)
+mode: nocolor
+w8ro v1.4.2 · update
+---
+w8ro v1.4.2 · update
+  ✗ Your computer's date and time may be wrong. Check them, then retry.…
+---
+w8ro v1.4.2 · update
+  ✗ Your computer's date and time may be wrong. Check them, then retry.
+    (clock_skew)
+mode: ascii
+[1mw8ro[m v1.4.2 - update
+---
+[1mw8ro[m v1.4.2 - update
+  [x] Your computer's date and time may be wrong. Check them, then re...
+---
+[1mw8ro[m v1.4.2 - update
+  [x] Your computer's date and time may be wrong. Check them, then
+      retry. (clock_skew)
+mode: plain
+w8ro update: error: Your computer's date and time may be wrong. Check them, then retry. (clock_skew)

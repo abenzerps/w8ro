@@ -1,0 +1,654 @@
+{
+  "messages": [
+    {
+      "content": "SENTINEL_SYSTEM_INSTRUCTIONS",
+      "role": "system"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_000",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_000",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_000",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_000"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_001",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_001",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_001",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_001"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_002",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_002",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_002",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_002"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_003",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_003",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_003",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_003"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_004",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_004",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_004",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_004"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_005",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_005",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_005",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_005"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_006",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_006",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_006",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_006"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_007",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_007",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_007",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_007"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_008",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_008",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_008",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_008"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_009",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_009",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_009",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_009"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_010",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_010",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_010",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_010"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_011",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_011",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_011",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_011"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_012",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_012",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_012",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_012"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_013",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_013",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_013",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_013"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_014",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_014",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_014",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_014"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_015",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_015",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_015",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_015"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_016",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_016",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_016",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_016"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_017",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_017",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_017",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_017"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_018",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_018",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_018",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_018"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_019",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_019",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_019",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_019"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_020",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_020",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_020",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_020"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_021",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_021",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_021",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_021"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_022",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_022",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_022",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_022"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_023",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_023",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_023",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_023"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_024",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_024",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_024",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_024"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_025",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_025",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_025",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_025"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT_026",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_026",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_026",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_026"
+    },
+    {
+      "content": "SENTINEL_FINAL_QUESTION",
+      "role": "user"
+    }
+  ],
+  "model": "SENTINEL_HOST_MODEL",
+  "stream": false,
+  "tools": [
+    {
+      "function": {
+        "name": "lookup_weather",
+        "parameters": {
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "city"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "messages": [
+    {
+      "content": "What is the capital of France?",
+      "role": "user"
+    }
+  ],
+  "model": "gemini-no-tools-parity"
+}

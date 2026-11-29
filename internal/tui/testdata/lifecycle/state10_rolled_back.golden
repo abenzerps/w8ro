@@ -1,0 +1,39 @@
+mode: dark
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified
+  ✗ Health check failed; v1.4.2 restored. Retry later. (rolled_back)
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 → v1.5.0 · update[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 → v1.5.0 · update[m
+  [38;2;27;113;76m✓[m Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 → v1.5.0 · update[m
+  [38;2;27;113;76m✓[m Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified
+  [38;2;151;38;34m✗[m Health check failed; v1.4.2 restored. Retry later. (rolled_back)
+mode: nocolor
+w8ro v1.4.2 → v1.5.0 · update
+---
+w8ro v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified
+---
+w8ro v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified
+  ✗ Health check failed; v1.4.2 restored. Retry later. (rolled_back)
+mode: ascii
+[1mw8ro[m v1.4.2 -> v1.5.0 - update
+---
+[1mw8ro[m v1.4.2 -> v1.5.0 - update
+  [ok] Downloaded v1.5.0 (darwin/arm64) - SHA-256 verified
+---
+[1mw8ro[m v1.4.2 -> v1.5.0 - update
+  [ok] Downloaded v1.5.0 (darwin/arm64) - SHA-256 verified
+  [x] Health check failed; v1.4.2 restored. Retry later. (rolled_back)
+mode: plain
+w8ro update: Downloaded v1.5.0 (darwin/arm64) - SHA-256 verified
+w8ro update: error: Health check failed; v1.4.2 restored. Retry later. (rolled_back)

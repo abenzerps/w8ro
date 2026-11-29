@@ -1,0 +1,18 @@
+{
+  "messages": [
+    {
+      "content": [
+        {
+          "cache_control": {
+            "type": "ephemeral"
+          },
+          "text": "SENTINEL_USER_CONTENT",
+          "type": "text"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "model": "SENTINEL_HOST_MODEL",
+  "stream": false
+}

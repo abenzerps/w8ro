@@ -1,0 +1,245 @@
+#!/bin/sh
+
+set -eu
+
+fail() {
+	printf 'w8ro release audit: %s\n' "$1" >&2
+	exit 1
+}
+
+if ! script_dir=$(CDPATH= cd -P "$(dirname "$0")" && pwd); then
+	fail "cannot resolve script directory"
+fi
+if ! repo_root=$(git -c core.fsmonitor=false -C "$script_dir/.." rev-parse --show-toplevel 2>/dev/null); then
+	fail "script is not inside a Git worktree"
+fi
+
+govulncheck_candidate=${GOVULNCHECK:-govulncheck}
+if ! govulncheck_path=$(command -v "$govulncheck_candidate"); then
+	fail "govulncheck is unavailable; install golang.org/x/vuln/cmd/govulncheck@v1.9.0 outside the module"
+fi
+if [ ! -x "$govulncheck_path" ]; then
+	fail "govulncheck path is not executable"
+fi
+
+if ! required_toolchain=$(awk '
+	$1 == "toolchain" { value = $2; count++ }
+	END {
+		if (count != 1) {
+			exit 1
+		}
+		print value
+	}
+' "$repo_root/go.mod"); then
+	fail "go.mod must declare exactly one pinned toolchain"
+fi
+
+sha256_file() {
+	if command -v shasum >/dev/null 2>&1; then
+		shasum -a 256 "$1" | awk '{ print $1 }'
+		return
+	fi
+	if command -v sha256sum >/dev/null 2>&1; then
+		sha256sum "$1" | awk '{ print $1 }'
+		return
+	fi
+	fail "no SHA-256 command is available"
+}
+
+go_mod_before=$(sha256_file "$repo_root/go.mod")
+go_sum_before=$(sha256_file "$repo_root/go.sum")
+
+LC_ALL=C
+TZ=UTC
+export LC_ALL TZ
+cd "$repo_root"
+
+if ! tool_version=$(env \
+	GOENV=off \
+	GOFLAGS= \
+	GOROOT= \
+	GOTOOLCHAIN="$required_toolchain" \
+	GOWORK=off \
+	GOTELEMETRY=off \
+	"$govulncheck_path" -db=https://vuln.go.dev -version
+); then
+	fail "cannot read govulncheck version"
+fi
+case "$tool_version" in
+	*"Scanner: govulncheck@v1.9.0"*) ;;
+	*) fail "govulncheck must be pinned to v1.9.0" ;;
+esac
+case "$tool_version" in
+	*"DB: https://vuln.go.dev"*) ;;
+	*) fail "govulncheck database must be https://vuln.go.dev" ;;
+esac
+
+if ! env \
+	GOENV=off \
+	GOFLAGS= \
+	GOROOT= \
+	GOTOOLCHAIN="$required_toolchain" \
+	GOWORK=off \
+	go version -m "$govulncheck_path" | awk '
+		$1 == "mod" &&
+		$2 == "golang.org/x/vuln" &&
+		$3 == "v1.9.0" &&
+		$4 == "h1:12VaqnI9kJfqwRoPptxoqsUhQtdfrSbdksT7X/KY/sc=" { found = 1 }
+		END { exit !found }
+	'; then
+	fail "govulncheck binary build metadata does not match the pinned v1.9.0 module"
+fi
+
+if ! module_verification=$(env \
+	GOENV=off \
+	GOFLAGS= \
+	GOROOT= \
+	GOTOOLCHAIN="$required_toolchain" \
+	GOWORK=off \
+	GOPROXY=off \
+	go mod verify 2>&1
+); then
+	printf '%s\n' "$module_verification" >&2
+	fail "module cache verification failed"
+fi
+
+expected_inventory='charm.land/bubbletea/v2|v2.1.1|MIT|LICENSE|373b3931e66627aadcfebd7771df93f3439203147e587a924508c63e20184d7f
+charm.land/lipgloss/v2|v2.0.6|MIT|LICENSE|3f531fb89f23b218fbe16b24fb5950418fa1f0046db5cfddb2c1e0d6d39bfcc0
+github.com/charmbracelet/colorprofile|v0.4.3|MIT|LICENSE|57d6eeeb336030b89c0e0d12cf869f84b97a481cd00b350ef21fca995da5a39a
+github.com/charmbracelet/ultraviolet|v0.0.0-20261008173134-6b8d4baf91b4|MIT|LICENSE|8a77c755a1d1fbdc932e86f0449549121820b6f4cc1234b12fcfc8d38013c1de
+github.com/charmbracelet/x/ansi|v0.11.9|MIT|LICENSE|0baa4a5942a801d93f4050d2bc0039d8c037105fcd335230d118eec99a11782b
+github.com/charmbracelet/x/term|v0.2.2|MIT|LICENSE|0baa4a5942a801d93f4050d2bc0039d8c037105fcd335230d118eec99a11782b
+github.com/charmbracelet/x/termios|v0.1.1|MIT|LICENSE|0baa4a5942a801d93f4050d2bc0039d8c037105fcd335230d118eec99a11782b
+github.com/charmbracelet/x/windows|v0.2.2|MIT|LICENSE|0baa4a5942a801d93f4050d2bc0039d8c037105fcd335230d118eec99a11782b
+github.com/clipperhouse/displaywidth|v0.11.0|MIT|LICENSE|fcdcc889a11c39c73d36019b838af41b418eb7811af12b746ace40c3074bb96c
+github.com/clipperhouse/uax29/v2|v2.7.0|MIT|LICENSE|07e9e3daaccc707c9b7d535ed1405a65d37919fdd42197fe55e68820e974688c
+github.com/lucasb-eyer/go-colorful|v1.4.1|MIT|LICENSE|1e4cf2a117516ec1b54041d68ed4f5d331878b04de3386f4790e7b5b9c04e1ec
+github.com/mattn/go-runewidth|v0.0.30|MIT|LICENSE|88a2379b3ca34bf5c57127aff9dcb802bbb60ece0805cdbda65b3bd115f971d9
+github.com/muesli/cancelreader|v0.2.2|MIT|LICENSE|8c139dbbc83b4fb055b4100b6b9402f7de3dd6bbca05015bdfcc4b392c8cfd5f
+github.com/rivo/uniseg|v0.4.7|MIT|LICENSE.txt|a59885f5f0f3b3c07cf9444db5fe399b6f0791eac82055f7b85cc65500551039
+github.com/xo/terminfo|v1.0.0|MIT|LICENSE|1f5f51151ba96f0492ce288bd007242f924fdad9f04002e175e951644340a891
+golang.org/x/sync|v0.22.0|BSD-3-Clause|LICENSE|911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad
+golang.org/x/sys|v0.49.0|BSD-3-Clause|LICENSE|911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad'
+
+build_inventory() {
+	records=$1
+	while IFS='|' read -r module_path module_version module_dir; do
+		if [ -z "$module_path" ] || [ -z "$module_version" ] || [ -z "$module_dir" ]; then
+			fail "production dependency record is incomplete"
+		fi
+		if [ -f "$module_dir/LICENSE" ]; then
+			license_name=LICENSE
+		elif [ -f "$module_dir/LICENSE.txt" ]; then
+			license_name=LICENSE.txt
+		else
+			fail "license file is missing for $module_path@$module_version"
+		fi
+		license_path=$module_dir/$license_name
+		if grep -Fq 'Permission is hereby granted, free of charge' "$license_path" &&
+			grep -Fq 'THE SOFTWARE IS PROVIDED "AS IS"' "$license_path"; then
+			license_id=MIT
+		elif grep -Fq 'Apache License' "$license_path" &&
+			grep -Fq 'Version 2.0, January 2004' "$license_path"; then
+			license_id=Apache-2.0
+		elif grep -Fq 'Redistribution and use in source and binary forms' "$license_path" &&
+			grep -Fq 'Neither the name of' "$license_path"; then
+			license_id=BSD-3-Clause
+		else
+			fail "license is not allowlisted for $module_path@$module_version"
+		fi
+		license_sha256=$(sha256_file "$license_path")
+		printf '%s|%s|%s|%s|%s\n' \
+			"$module_path" "$module_version" "$license_id" "$license_name" "$license_sha256"
+	done <<EOF
+$records
+EOF
+}
+
+audit_target() {
+	target_goos=$1
+	target_goarch=$2
+	target_goarm64=$3
+	target_label=$target_goos/$target_goarch
+	target_failed=0
+
+	if ! raw_module_records=$(env \
+		CGO_ENABLED=0 \
+		GOENV=off \
+		GOFLAGS= \
+		GOOS="$target_goos" \
+		GOARCH="$target_goarch" \
+		GOARM64="$target_goarm64" \
+		GOROOT= \
+		GOTOOLCHAIN="$required_toolchain" \
+		GOWORK=off \
+		GOPROXY=off \
+		go list -mod=readonly -deps \
+			-f '{{if and .Module (not .Module.Main)}}{{.Module.Path}}|{{.Module.Version}}|{{.Module.Dir}}{{end}}' \
+			./cmd/w8ro
+	); then
+		printf 'w8ro release audit [%s]: cannot resolve production cmd/w8ro dependency graph\n' "$target_label" >&2
+		target_failed=1
+	else
+		module_records=$(printf '%s\n' "$raw_module_records" | sed '/^$/d' | sort -t '|' -k1,1 -k2,2 -u)
+		if ! inventory=$(build_inventory "$module_records"); then
+			printf 'w8ro release audit [%s]: failed to resolve production license inventory\n' "$target_label" >&2
+			target_failed=1
+		elif [ "$inventory" != "$expected_inventory" ]; then
+			printf 'Actual production license inventory [%s]:\n%s\n' "$target_label" "$inventory" >&2
+			printf 'w8ro release audit [%s]: production dependency or license inventory differs from the audited set\n' "$target_label" >&2
+			target_failed=1
+		else
+			printf 'Production license inventory [%s] (module|version|license|file|sha256):\n%s\n' "$target_label" "$inventory"
+		fi
+	fi
+
+	if ! scan_output=$(env \
+		CGO_ENABLED=0 \
+		GOENV=off \
+		GOFLAGS= \
+		GOOS="$target_goos" \
+		GOARCH="$target_goarch" \
+		GOARM64="$target_goarm64" \
+		GOROOT= \
+		GOTOOLCHAIN="$required_toolchain" \
+		GOWORK=off \
+		GOPROXY=off \
+		GOPRIVATE= \
+		GONOPROXY= \
+		GOTELEMETRY=off \
+		"$govulncheck_path" -db=https://vuln.go.dev ./... 2>&1
+	); then
+		printf 'govulncheck [%s]:\n%s\n' "$target_label" "$scan_output" >&2
+		printf 'w8ro release audit [%s]: govulncheck scan failed\n' "$target_label" >&2
+		target_failed=1
+	else
+		printf 'govulncheck [%s]:\n%s\n' "$target_label" "$scan_output"
+		if ! printf '%s\n' "$scan_output" | grep -Fxq 'No vulnerabilities found.'; then
+			printf 'w8ro release audit [%s]: govulncheck did not report zero vulnerabilities\n' "$target_label" >&2
+			target_failed=1
+		fi
+	fi
+
+	return "$target_failed"
+}
+
+printf '%s\n' "$tool_version"
+printf '%s\n' "$module_verification"
+
+failed_targets=
+if ! audit_target darwin arm64 v8.0; then
+	failed_targets="${failed_targets:+$failed_targets, }darwin/arm64"
+fi
+if ! audit_target linux amd64 ''; then
+	failed_targets="${failed_targets:+$failed_targets, }linux/amd64"
+fi
+
+if [ "$(sha256_file "$repo_root/go.mod")" != "$go_mod_before" ] ||
+	[ "$(sha256_file "$repo_root/go.sum")" != "$go_sum_before" ]; then
+	fail "go.mod or go.sum changed during the audit"
+fi
+
+if [ -n "$failed_targets" ]; then
+	fail "release audit failed for target(s): $failed_targets"
+fi
+printf 'Release audit passed for targets: darwin/arm64, linux/amd64\n'

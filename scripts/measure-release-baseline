@@ -1,0 +1,272 @@
+#!/bin/sh
+
+set -eu
+
+fail() {
+	printf 'w8ro release baseline: %s\n' "$1" >&2
+	exit 1
+}
+
+usage() {
+	printf 'Usage: %s --version <version> [--runs <n>] [--artifact <path> --source-commit <sha>]\n' "$0" >&2
+}
+
+if ! invocation_dir=$(pwd -P); then
+	fail "cannot resolve invocation directory"
+fi
+if ! script_dir=$(CDPATH= cd -P "$(dirname "$0")" && pwd); then
+	fail "cannot resolve script directory"
+fi
+if ! repo_root=$(git -c core.fsmonitor=false -C "$script_dir/.." rev-parse --show-toplevel 2>/dev/null); then
+	fail "script is not inside a Git worktree"
+fi
+
+runs=21
+artifact_path=
+source_commit=
+product_version=
+while [ "$#" -gt 0 ]; do
+	case "$1" in
+	--version)
+		[ "$#" -ge 2 ] || {
+			usage
+			exit 2
+		}
+		product_version=$2
+		shift 2
+		;;
+	--runs)
+		[ "$#" -ge 2 ] || {
+			usage
+			exit 2
+		}
+		runs=$2
+		shift 2
+		;;
+	--artifact)
+		[ "$#" -ge 2 ] || {
+			usage
+			exit 2
+		}
+		artifact_path=$2
+		shift 2
+		;;
+	--source-commit)
+		[ "$#" -ge 2 ] || {
+			usage
+			exit 2
+		}
+		source_commit=$2
+		shift 2
+		;;
+	*)
+		usage
+		exit 2
+		;;
+	esac
+done
+
+case "$runs" in
+"" | *[!0-9]*) fail "runs must be an integer of at least 20" ;;
+esac
+if [ "$runs" -lt 20 ]; then
+	fail "runs must be an integer of at least 20"
+fi
+case "$product_version" in
+"") fail "product version is required" ;;
+esac
+
+if [ "$(uname -s)" != "Darwin" ] || [ "$(uname -m)" != "arm64" ]; then
+	fail "measurement requires native macOS arm64"
+fi
+
+if ! mount_point=$(df -P "$repo_root" | awk 'NR == 2 { print $6 }'); then
+	fail "cannot resolve repository filesystem"
+fi
+if [ -z "$mount_point" ] || ! mount | grep -F " on $mount_point (apfs," >/dev/null 2>&1; then
+	fail "measurement requires an APFS worktree"
+fi
+
+case "${TMPDIR:-}" in
+/*) ;;
+*) fail "measurement requires an absolute TMPDIR" ;;
+esac
+if ! temporary_parent=$(CDPATH= cd -P "$TMPDIR" && pwd); then
+	fail "cannot resolve TMPDIR"
+fi
+if ! temporary_mount_point=$(df -P "$temporary_parent" | awk 'NR == 2 { print $6 }'); then
+	fail "cannot resolve temporary filesystem"
+fi
+if [ -z "$temporary_mount_point" ] ||
+	! mount | grep -F " on $temporary_mount_point (apfs," >/dev/null 2>&1; then
+	fail "measurement requires an APFS TMPDIR"
+fi
+
+if ! required_toolchain=$(awk '
+	$1 == "toolchain" { value = $2; count++ }
+	END {
+		if (count != 1) {
+			exit 1
+		}
+		print value
+	}
+' "$repo_root/go.mod"); then
+	fail "go.mod must declare exactly one pinned toolchain"
+fi
+if ! bootstrap_go=$(command -v go); then
+	fail "Go is unavailable"
+fi
+if ! bootstrap_toolchain=$(env GOENV=off GOFLAGS= GOROOT= GOTOOLCHAIN=local GOWORK=off \
+	"$bootstrap_go" env GOVERSION); then
+	fail "cannot resolve the bootstrap Go toolchain"
+fi
+if [ "$bootstrap_toolchain" = "$required_toolchain" ]; then
+	pinned_go=$bootstrap_go
+else
+	if ! module_cache=$(env GOENV=off GOFLAGS= GOROOT= GOTOOLCHAIN=local GOWORK=off \
+		"$bootstrap_go" env GOMODCACHE); then
+		fail "cannot resolve the local module cache"
+	fi
+	pinned_go=$module_cache/golang.org/toolchain@v0.0.1-$required_toolchain.darwin-arm64/bin/go
+fi
+if [ ! -x "$pinned_go" ]; then
+	fail "pinned Go toolchain $required_toolchain is not installed locally"
+fi
+if ! actual_toolchain=$(env GOENV=off GOFLAGS= GOROOT= GOTOOLCHAIN=local GOWORK=off \
+	"$pinned_go" env GOVERSION); then
+	fail "cannot verify the pinned Go toolchain"
+fi
+if [ "$actual_toolchain" != "$required_toolchain" ]; then
+	fail "selected Go toolchain $actual_toolchain does not match $required_toolchain"
+fi
+pinned_go_dir=$(dirname "$pinned_go")
+
+sha256_file() {
+	if command -v shasum >/dev/null 2>&1; then
+		shasum -a 256 "$1" | awk '{ print $1 }'
+		return
+	fi
+	if command -v sha256sum >/dev/null 2>&1; then
+		sha256sum "$1" | awk '{ print $1 }'
+		return
+	fi
+	fail "no SHA-256 command is available"
+}
+
+go_mod_before=$(sha256_file "$repo_root/go.mod")
+go_sum_before=$(sha256_file "$repo_root/go.sum")
+
+baseline_root=$(mktemp -d "$temporary_parent/w8ro-release-baseline.XXXXXX") ||
+	fail "cannot create temporary baseline directory"
+cleanup() {
+	rm -rf "$baseline_root"
+}
+trap cleanup EXIT
+mkdir -p "$baseline_root/build-cache" "$baseline_root/build-tmp" \
+	"$baseline_root/helper-cache" "$baseline_root/helper-tmp" \
+	"$baseline_root/runtime-tmp"
+
+if [ -z "$artifact_path" ]; then
+	if [ -n "$source_commit" ]; then
+		fail "--source-commit is only valid with --artifact"
+	fi
+	git_source() {
+		GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_NO_LAZY_FETCH=1 GIT_TERMINAL_PROMPT=0 \
+			git -c core.fsmonitor=false -C "$repo_root" "$@"
+	}
+	if ! worktree_status=$(git_source status --porcelain=v1 --untracked-files=no) ||
+		! worktree_untracked=$(git_source ls-files --others --exclude-from=.gitignore --); then
+		fail "cannot inspect source worktree"
+	fi
+	[ -z "$worktree_status$worktree_untracked" ] || fail "source worktree must be clean"
+	if ! source_commit=$(git_source rev-parse --verify HEAD^{commit}); then
+		fail "cannot resolve source commit"
+	fi
+	if ! source_date_epoch=$(git_source show -s --format=%ct "$source_commit"); then
+		fail "cannot resolve source commit timestamp"
+	fi
+	artifact_path=$baseline_root/w8ro
+	PATH="$pinned_go_dir:$PATH" \
+		"$script_dir/build-artifact" \
+		--repository-root "$repo_root" --output "$artifact_path" \
+		--source-commit "$source_commit" --version "$product_version" \
+		--source-date-epoch "$source_date_epoch" \
+		--goos darwin --goarch arm64 --goarm64 v8.0 \
+		--gocache "$baseline_root/build-cache" --gotmpdir "$baseline_root/build-tmp"
+else
+	if [ -z "$source_commit" ]; then
+		fail "--artifact requires --source-commit"
+	fi
+	case "$artifact_path" in
+	/*) ;;
+	*) artifact_path=$invocation_dir/$artifact_path ;;
+	esac
+fi
+
+case "$source_commit" in
+"" | *[!0-9a-f]*) fail "source commit must be a full lowercase hexadecimal object ID" ;;
+esac
+
+measurement_parent=$baseline_root/measurement-home-parent
+mkdir "$measurement_parent"
+chmod 700 "$measurement_parent"
+
+if ! hardware_profile=$(/usr/sbin/system_profiler SPHardwareDataType -detailLevel mini 2>/dev/null); then
+	fail "cannot inspect host hardware"
+fi
+if ! host_facts=$(printf '%s\n' "$hardware_profile" | awk -F ': *' '
+	/^[[:space:]]*Model Name:/ { print "environment.host_model_name=" $2; found_model = 1 }
+	/^[[:space:]]*Model Identifier:/ { print "environment.host_model_identifier=" $2; found_identifier = 1 }
+	/^[[:space:]]*Chip:/ { print "environment.host_chip=" $2; found_chip = 1 }
+	/^[[:space:]]*Total Number of Cores:/ { print "environment.host_cores=" $2 }
+	/^[[:space:]]*Memory:/ { print "environment.host_memory=" $2; found_memory = 1 }
+	END { exit !(found_model && found_identifier && found_chip && found_memory) }
+'); then
+	fail "host hardware profile is incomplete"
+fi
+
+printf 'measurement.utc=%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+printf '%s\n' "$host_facts"
+printf 'environment.os=%s %s (%s)\n' \
+	"$(sw_vers -productName)" "$(sw_vers -productVersion)" "$(sw_vers -buildVersion)"
+printf 'environment.kernel=Darwin %s\n' "$(uname -r)"
+printf 'environment.arch=arm64\n'
+printf 'environment.filesystem=APFS\n'
+printf 'environment.go=%s\n' "$actual_toolchain"
+
+cd "$repo_root"
+env \
+	CGO_ENABLED=0 \
+	GOCACHE="$baseline_root/helper-cache" \
+	GOENV=off \
+	GOFLAGS= \
+	GOOS=darwin \
+	GOARCH=arm64 \
+	GOARM64=v8.0 \
+	GOROOT= \
+	GOINSECURE= \
+	GONOPROXY= \
+	GONOSUMDB= \
+	GOPRIVATE= \
+	GOPROXY=off \
+	GOSUMDB=off \
+	GOTELEMETRY=off \
+	GOTOOLCHAIN=local \
+	GOTMPDIR="$baseline_root/helper-tmp" \
+	GOWORK=off \
+	GOVCS='*:off' \
+	LANG=C \
+	LC_ALL=C \
+	TMPDIR="$baseline_root/runtime-tmp" \
+	TZ=UTC \
+	"$pinned_go" run -mod=readonly ./scripts/releasebaseline \
+		-artifact "$artifact_path" \
+		-measurement-parent "$measurement_parent" \
+		-source-commit "$source_commit" \
+		-version "$product_version" \
+		-runs "$runs"
+
+if [ "$(sha256_file "$repo_root/go.mod")" != "$go_mod_before" ] ||
+	[ "$(sha256_file "$repo_root/go.sum")" != "$go_sum_before" ]; then
+	fail "go.mod or go.sum changed during measurement"
+fi

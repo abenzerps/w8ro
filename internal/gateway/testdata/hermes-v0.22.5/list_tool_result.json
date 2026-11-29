@@ -1,0 +1,57 @@
+{
+  "messages": [
+    {
+      "content": "SENTINEL_WEATHER_QUESTION",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_1",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": [
+        {
+          "text": "SENTINEL_TOOL_RESULT",
+          "type": "text"
+        }
+      ],
+      "role": "tool",
+      "tool_call_id": "call_sentinel_1"
+    },
+    {
+      "content": "SENTINEL_FOLLOW_UP_CONTENT",
+      "role": "user"
+    }
+  ],
+  "model": "SENTINEL_HOST_MODEL",
+  "stream": false,
+  "tools": [
+    {
+      "function": {
+        "name": "lookup_weather",
+        "parameters": {
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "city"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    }
+  ]
+}

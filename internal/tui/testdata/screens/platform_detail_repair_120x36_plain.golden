@@ -1,0 +1,36 @@
+ w8ro.com test-version                                                                                Service ● Running
+ API http://127.0.0.1:8765/v1                                                  Routing Automatic · 2 accounts available
+
+ Sentinel Platform with a long display name
+ ● Status: Needs repair
+ ● Model list: Needs repair
+ ● Reason: The platform command is unavailable. (openclaw_cli_unavailable)
+ ● The w8ro key is missing from this config. Repair adds it.
+ ● Run: w8ro platform repair test-platform
+ Actions
+ Repair
+ Remove
+ Technical details
+ Platform ID: test-platform
+ ● Configuration: Present
+ ● Endpoint: Misconfigured
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Enter Select                                                                                            ? Help  Esc Back

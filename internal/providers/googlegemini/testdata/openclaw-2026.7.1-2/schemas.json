@@ -1,0 +1,2360 @@
+{
+  "source_revision": "0790d9f593ad30c940ed93b5872a8cf6d6f3cf8c",
+  "schemas": [
+    {
+      "kind": "builtin",
+      "name": "read",
+      "source": "dist/sessions-D8qGY7uC.js::readSchema",
+      "parameters": {
+        "properties": {
+          "limit": {
+            "description": "Maximum number of lines to read",
+            "type": "number"
+          },
+          "offset": {
+            "description": "Line number to start reading from (1-indexed)",
+            "type": "number"
+          },
+          "path": {
+            "description": "Path to the file to read (relative or absolute)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "write",
+      "source": "dist/sessions-D8qGY7uC.js::writeSchema",
+      "parameters": {
+        "properties": {
+          "content": {
+            "description": "Content to write to the file",
+            "type": "string"
+          },
+          "path": {
+            "description": "Path to the file to write (relative or absolute)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "edit",
+      "source": "dist/sessions-D8qGY7uC.js::editSchema",
+      "parameters": {
+        "properties": {
+          "edits": {
+            "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead.",
+            "items": {
+              "properties": {
+                "newText": {
+                  "description": "Replacement text for this targeted edit.",
+                  "type": "string"
+                },
+                "oldText": {
+                  "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "oldText",
+                "newText"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "path": {
+            "description": "Path to the file to edit (relative or absolute)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "edits"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "exec",
+      "source": "dist/bash-tools.schemas-DSAIk_o8.js::execSchema",
+      "parameters": {
+        "properties": {
+          "ask": {
+            "description": "Baseline ask comes from tools.exec.ask and host approvals; channel-origin calls ignore per-call ask when effective host ask is off.",
+            "type": "string"
+          },
+          "background": {
+            "description": "Run in background immediately",
+            "type": "boolean"
+          },
+          "command": {
+            "description": "Shell command to execute",
+            "type": "string"
+          },
+          "elevated": {
+            "description": "Run on the host with elevated permissions (if allowed)",
+            "type": "boolean"
+          },
+          "env": {
+            "type": "object"
+          },
+          "host": {
+            "description": "Exec host/target (auto|sandbox|gateway|node).",
+            "enum": [
+              "auto",
+              "sandbox",
+              "gateway",
+              "node"
+            ],
+            "type": "string"
+          },
+          "node": {
+            "description": "Node id/name for host=node.",
+            "type": "string"
+          },
+          "pty": {
+            "description": "Run in a pseudo-terminal (PTY) when available (TTY-required CLIs, coding agents)",
+            "type": "boolean"
+          },
+          "security": {
+            "description": "Ignored for normal calls; exec security is set by tools.exec.security and host approvals.",
+            "type": "string"
+          },
+          "timeout": {
+            "description": "Timeout in seconds (optional, kills process on expiry)",
+            "type": "number"
+          },
+          "workdir": {
+            "description": "Working directory. Blank/whitespace values are invalid; omit to use the default cwd.",
+            "type": "string"
+          },
+          "yieldMs": {
+            "description": "Milliseconds to wait before backgrounding (default 10000)",
+            "type": "number"
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "process",
+      "source": "dist/bash-tools.schemas-DSAIk_o8.js::processSchema",
+      "parameters": {
+        "properties": {
+          "action": {
+            "description": "Process action (list|poll|log|write|send-keys|submit|paste|kill|clear|remove)",
+            "type": "string"
+          },
+          "bracketed": {
+            "description": "Wrap paste in bracketed mode",
+            "type": "boolean"
+          },
+          "data": {
+            "description": "Data to write for write",
+            "type": "string"
+          },
+          "eof": {
+            "description": "Close stdin after write",
+            "type": "boolean"
+          },
+          "hex": {
+            "description": "Hex bytes to send for send-keys",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "keys": {
+            "description": "Key tokens to send for send-keys",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "limit": {
+            "description": "Log length",
+            "type": "number"
+          },
+          "literal": {
+            "description": "Literal string for send-keys",
+            "type": "string"
+          },
+          "offset": {
+            "description": "Log offset",
+            "type": "number"
+          },
+          "sessionId": {
+            "description": "Session id for actions other than list",
+            "type": "string"
+          },
+          "text": {
+            "description": "Text to paste for paste",
+            "type": "string"
+          },
+          "timeout": {
+            "description": "For poll: wait up to this many milliseconds before returning; max 30000 ms, higher values are clamped to 30000",
+            "type": "number"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "nodes",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::NodesToolSchema",
+      "parameters": {
+        "properties": {
+          "action": {
+            "enum": [
+              "status",
+              "describe",
+              "pending",
+              "approve",
+              "reject",
+              "notify",
+              "camera_snap",
+              "camera_list",
+              "camera_clip",
+              "photos_latest",
+              "screen_record",
+              "screen_snapshot",
+              "location_get",
+              "notifications_list",
+              "notifications_action",
+              "device_status",
+              "device_info",
+              "device_permissions",
+              "device_health",
+              "invoke"
+            ],
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "delayMs": {
+            "type": "integer"
+          },
+          "delivery": {
+            "enum": [
+              "system",
+              "overlay",
+              "auto"
+            ],
+            "type": "string"
+          },
+          "desiredAccuracy": {
+            "enum": [
+              "coarse",
+              "balanced",
+              "precise"
+            ],
+            "type": "string"
+          },
+          "deviceId": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "durationMs": {
+            "type": "integer"
+          },
+          "facing": {
+            "description": "camera_snap: front/back/both; camera_clip: front/back only.",
+            "enum": [
+              "front",
+              "back",
+              "both"
+            ],
+            "type": "string"
+          },
+          "fps": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "gatewayToken": {
+            "type": "string"
+          },
+          "gatewayUrl": {
+            "type": "string"
+          },
+          "includeAudio": {
+            "type": "boolean"
+          },
+          "invokeCommand": {
+            "type": "string"
+          },
+          "invokeParamsJson": {
+            "type": "string"
+          },
+          "invokeTimeoutMs": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "locationTimeoutMs": {
+            "type": "integer"
+          },
+          "maxAgeMs": {
+            "type": "integer"
+          },
+          "maxWidth": {
+            "type": "integer"
+          },
+          "node": {
+            "type": "string"
+          },
+          "notificationAction": {
+            "enum": [
+              "open",
+              "dismiss",
+              "reply"
+            ],
+            "type": "string"
+          },
+          "notificationKey": {
+            "type": "string"
+          },
+          "notificationReplyText": {
+            "type": "string"
+          },
+          "outPath": {
+            "type": "string"
+          },
+          "priority": {
+            "enum": [
+              "passive",
+              "active",
+              "timeSensitive"
+            ],
+            "type": "string"
+          },
+          "quality": {
+            "type": "number"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "screenIndex": {
+            "type": "integer"
+          },
+          "sound": {
+            "type": "string"
+          },
+          "timeoutMs": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "cron",
+      "source": "dist/cron-tool-C9qaFGtt.js::createCronToolSchema()",
+      "parameters": {
+        "properties": {
+          "action": {
+            "enum": [
+              "status",
+              "list",
+              "get",
+              "add",
+              "update",
+              "remove",
+              "run",
+              "runs",
+              "wake"
+            ],
+            "type": "string"
+          },
+          "agentId": {
+            "description": "List filter for `action: \"list\"`; wake target override for `action: \"wake\"` (defaults to the calling agent when omitted on wake)",
+            "type": "string"
+          },
+          "contextMessages": {
+            "type": "integer"
+          },
+          "gatewayToken": {
+            "type": "string"
+          },
+          "gatewayUrl": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "includeDisabled": {
+            "type": "boolean"
+          },
+          "job": {
+            "properties": {
+              "agentId": {
+                "description": "Agent id, or null to keep it unset",
+                "type": "string"
+              },
+              "declarationKey": {
+                "description": "Idempotent declaration identity key",
+                "type": "string"
+              },
+              "deleteAfterRun": {
+                "description": "Delete after first run",
+                "type": "boolean"
+              },
+              "delivery": {
+                "properties": {
+                  "accountId": {
+                    "description": "Delivery account",
+                    "type": "string"
+                  },
+                  "bestEffort": {
+                    "type": "boolean"
+                  },
+                  "channel": {
+                    "description": "Delivery channel",
+                    "type": "string"
+                  },
+                  "failureDestination": {
+                    "properties": {
+                      "accountId": {
+                        "description": "Failure delivery account",
+                        "type": "string"
+                      },
+                      "channel": {
+                        "description": "Failure delivery channel",
+                        "type": "string"
+                      },
+                      "mode": {
+                        "enum": [
+                          "announce",
+                          "webhook"
+                        ],
+                        "type": "string"
+                      },
+                      "to": {
+                        "description": "Failure delivery target",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "mode": {
+                    "description": "Delivery mode",
+                    "enum": [
+                      "none",
+                      "announce",
+                      "webhook"
+                    ],
+                    "type": "string"
+                  },
+                  "threadId": {
+                    "description": "Thread/topic id",
+                    "type": "string"
+                  },
+                  "to": {
+                    "description": "Delivery target",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "description": {
+                "description": "Human description",
+                "type": "string"
+              },
+              "displayName": {
+                "description": "Human-readable declarative job label",
+                "type": "string"
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "failureAlert": {
+                "description": "Failure alert object; false disables alerts",
+                "properties": {
+                  "accountId": {
+                    "type": "string"
+                  },
+                  "after": {
+                    "description": "Failures before alert",
+                    "type": "integer"
+                  },
+                  "channel": {
+                    "description": "Alert channel",
+                    "type": "string"
+                  },
+                  "cooldownMs": {
+                    "description": "Alert cooldown ms",
+                    "type": "integer"
+                  },
+                  "includeSkipped": {
+                    "description": "Skipped runs count toward alert",
+                    "type": "boolean"
+                  },
+                  "mode": {
+                    "enum": [
+                      "announce",
+                      "webhook"
+                    ],
+                    "type": "string"
+                  },
+                  "to": {
+                    "description": "Alert target",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "name": {
+                "description": "Job name",
+                "type": "string"
+              },
+              "owner": {
+                "properties": {
+                  "agentId": {
+                    "type": "string"
+                  },
+                  "sessionKey": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "payload": {
+                "properties": {
+                  "allowUnsafeExternalContent": {
+                    "type": "boolean"
+                  },
+                  "fallbacks": {
+                    "description": "Fallback models",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "kind": {
+                    "description": "Payload kind",
+                    "enum": [
+                      "systemEvent",
+                      "agentTurn"
+                    ],
+                    "type": "string"
+                  },
+                  "lightContext": {
+                    "type": "boolean"
+                  },
+                  "message": {
+                    "description": "agentTurn prompt",
+                    "type": "string"
+                  },
+                  "model": {
+                    "description": "Model override",
+                    "type": "string"
+                  },
+                  "text": {
+                    "description": "systemEvent text",
+                    "type": "string"
+                  },
+                  "thinking": {
+                    "description": "Thinking override",
+                    "type": "string"
+                  },
+                  "timeoutSeconds": {
+                    "type": "number"
+                  },
+                  "toolsAllow": {
+                    "description": "Allowed tools",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              },
+              "schedule": {
+                "properties": {
+                  "anchorMs": {
+                    "description": "Start anchor ms (kind=every)",
+                    "type": "integer"
+                  },
+                  "at": {
+                    "description": "ISO-8601 time (kind=at)",
+                    "type": "string"
+                  },
+                  "everyMs": {
+                    "description": "Interval ms (kind=every)",
+                    "type": "integer"
+                  },
+                  "expr": {
+                    "description": "Cron expr in tz wall-clock time; do not convert to UTC. Omitted tz => Gateway host local timezone. Example 6pm Shanghai daily: expr \"0 18 * * *\", tz \"Asia/Shanghai\".",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "description": "Schedule kind",
+                    "enum": [
+                      "at",
+                      "every",
+                      "cron"
+                    ],
+                    "type": "string"
+                  },
+                  "staggerMs": {
+                    "description": "Jitter ms (kind=cron)",
+                    "type": "integer"
+                  },
+                  "tz": {
+                    "description": "IANA timezone for cron wall-clock fields, e.g. \"Asia/Shanghai\"; omitted => Gateway host local timezone.",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "sessionKey": {
+                "description": "Explicit session key, or null to clear it",
+                "type": "string"
+              },
+              "sessionTarget": {
+                "description": "main | isolated | current | session:<id>",
+                "type": "string"
+              },
+              "trigger": {
+                "properties": {
+                  "once": {
+                    "type": "boolean"
+                  },
+                  "script": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "script"
+                ],
+                "type": "object"
+              },
+              "wakeMode": {
+                "description": "Wake timing",
+                "enum": [
+                  "now",
+                  "next-heartbeat"
+                ],
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "jobId": {
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "now",
+              "next-heartbeat"
+            ],
+            "type": "string"
+          },
+          "patch": {
+            "properties": {
+              "agentId": {
+                "description": "Agent id, or null to clear it",
+                "type": "string"
+              },
+              "deleteAfterRun": {
+                "type": "boolean"
+              },
+              "delivery": {
+                "properties": {
+                  "accountId": {
+                    "description": "Delivery account, or null to clear",
+                    "type": "string"
+                  },
+                  "bestEffort": {
+                    "type": "boolean"
+                  },
+                  "channel": {
+                    "description": "Delivery channel, or null to clear",
+                    "type": "string"
+                  },
+                  "failureDestination": {
+                    "description": "Failure destination, or null to clear",
+                    "properties": {
+                      "accountId": {
+                        "description": "Failure delivery account, or null to clear",
+                        "type": "string"
+                      },
+                      "channel": {
+                        "description": "Failure delivery channel, or null to clear",
+                        "type": "string"
+                      },
+                      "mode": {
+                        "enum": [
+                          "announce",
+                          "webhook"
+                        ],
+                        "type": "string"
+                      },
+                      "to": {
+                        "description": "Failure delivery target, or null to clear",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "mode": {
+                    "description": "Delivery mode",
+                    "enum": [
+                      "none",
+                      "announce",
+                      "webhook"
+                    ],
+                    "type": "string"
+                  },
+                  "threadId": {
+                    "description": "Thread/topic id",
+                    "type": "string"
+                  },
+                  "to": {
+                    "description": "Delivery target, or null to clear",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "description": {
+                "type": "string"
+              },
+              "displayName": {
+                "description": "Human-readable label; null clears it",
+                "type": "string"
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "failureAlert": {
+                "description": "Failure alert object; false disables alerts",
+                "properties": {
+                  "accountId": {
+                    "type": "string"
+                  },
+                  "after": {
+                    "description": "Failures before alert",
+                    "type": "integer"
+                  },
+                  "channel": {
+                    "description": "Alert channel",
+                    "type": "string"
+                  },
+                  "cooldownMs": {
+                    "description": "Alert cooldown ms",
+                    "type": "integer"
+                  },
+                  "includeSkipped": {
+                    "description": "Skipped runs count toward alert",
+                    "type": "boolean"
+                  },
+                  "mode": {
+                    "enum": [
+                      "announce",
+                      "webhook"
+                    ],
+                    "type": "string"
+                  },
+                  "to": {
+                    "description": "Alert target",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "name": {
+                "description": "Job name",
+                "type": "string"
+              },
+              "payload": {
+                "properties": {
+                  "allowUnsafeExternalContent": {
+                    "type": "boolean"
+                  },
+                  "fallbacks": {
+                    "description": "Fallback models, or null to clear",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "kind": {
+                    "description": "Payload kind",
+                    "enum": [
+                      "systemEvent",
+                      "agentTurn"
+                    ],
+                    "type": "string"
+                  },
+                  "lightContext": {
+                    "type": "boolean"
+                  },
+                  "message": {
+                    "description": "agentTurn prompt",
+                    "type": "string"
+                  },
+                  "model": {
+                    "description": "Model override, or null to clear",
+                    "type": "string"
+                  },
+                  "text": {
+                    "description": "systemEvent text",
+                    "type": "string"
+                  },
+                  "thinking": {
+                    "description": "Thinking override",
+                    "type": "string"
+                  },
+                  "timeoutSeconds": {
+                    "type": "number"
+                  },
+                  "toolsAllow": {
+                    "description": "Allowed tool ids, or null to clear",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              },
+              "schedule": {
+                "properties": {
+                  "anchorMs": {
+                    "description": "Start anchor ms (kind=every)",
+                    "type": "integer"
+                  },
+                  "at": {
+                    "description": "ISO-8601 time (kind=at)",
+                    "type": "string"
+                  },
+                  "everyMs": {
+                    "description": "Interval ms (kind=every)",
+                    "type": "integer"
+                  },
+                  "expr": {
+                    "description": "Cron expr in tz wall-clock time; do not convert to UTC. Omitted tz => Gateway host local timezone. Example 6pm Shanghai daily: expr \"0 18 * * *\", tz \"Asia/Shanghai\".",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "description": "Schedule kind",
+                    "enum": [
+                      "at",
+                      "every",
+                      "cron"
+                    ],
+                    "type": "string"
+                  },
+                  "staggerMs": {
+                    "description": "Jitter ms (kind=cron)",
+                    "type": "integer"
+                  },
+                  "tz": {
+                    "description": "IANA timezone for cron wall-clock fields, e.g. \"Asia/Shanghai\"; omitted => Gateway host local timezone.",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "sessionKey": {
+                "description": "Explicit session key, or null to clear it",
+                "type": "string"
+              },
+              "sessionTarget": {
+                "description": "Session target",
+                "type": "string"
+              },
+              "trigger": {
+                "properties": {
+                  "once": {
+                    "type": "boolean"
+                  },
+                  "script": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "script"
+                ],
+                "type": "object"
+              },
+              "wakeMode": {
+                "enum": [
+                  "now",
+                  "next-heartbeat"
+                ],
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "runMode": {
+            "description": "Run mode for action=\"run\": omitted defaults to \"due\"; use \"force\" to trigger now.",
+            "enum": [
+              "due",
+              "force"
+            ],
+            "type": "string"
+          },
+          "sessionKey": {
+            "description": "Wake target override for `action: \"wake\"`: route the event to another session owned by the calling agent. Defaults to the resolved calling-session key when omitted.",
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "timeoutMs": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "message",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::buildMessageToolSchemaFromActions([\"send\",\"broadcast\"],{includePresentation:false,includeDeliveryPin:false,includeBestEffort:false})",
+      "parameters": {
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "action": {
+            "enum": [
+              "send",
+              "broadcast"
+            ],
+            "type": "string"
+          },
+          "activityName": {
+            "description": "Activity name shown in sidebar; ignored for custom.",
+            "type": "string"
+          },
+          "activityState": {
+            "description": "State text; custom type uses as status text.",
+            "type": "string"
+          },
+          "activityType": {
+            "description": "Activity type: playing, streaming, listening, watching, competing, custom.",
+            "type": "string"
+          },
+          "activityUrl": {
+            "description": "Streaming URL; streaming type only.",
+            "type": "string"
+          },
+          "after": {
+            "type": "string"
+          },
+          "appliedTags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "around": {
+            "type": "string"
+          },
+          "asDocument": {
+            "description": "Alias for forceDocument.",
+            "type": "boolean"
+          },
+          "asVoice": {
+            "type": "boolean"
+          },
+          "attachments": {
+            "description": "Structured attachments; each entry uses media.",
+            "items": {
+              "properties": {
+                "media": {
+                  "type": "string"
+                },
+                "mimeType": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "image",
+                    "audio",
+                    "video",
+                    "file"
+                  ],
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "authorId": {
+            "type": "string"
+          },
+          "authorIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "autoArchiveMin": {
+            "type": "integer"
+          },
+          "before": {
+            "type": "string"
+          },
+          "buffer": {
+            "description": "Base64 attachment payload; data URL ok.",
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          },
+          "categoryId": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "channelId": {
+            "description": "Channel id filter.",
+            "type": "string"
+          },
+          "channelIds": {
+            "items": {
+              "description": "Channel id filter.",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "channelType": {
+            "description": "Numeric channel type, e.g. Discord. Avoids JSON Schema `type` collision.",
+            "type": "integer"
+          },
+          "chatId": {
+            "description": "Chat id for chat metadata.",
+            "type": "string"
+          },
+          "clearParent": {
+            "description": "Clear parent/category when supported.",
+            "type": "boolean"
+          },
+          "contentType": {
+            "type": "string"
+          },
+          "deleteDays": {
+            "type": "integer"
+          },
+          "desc": {
+            "type": "string"
+          },
+          "dryRun": {
+            "type": "boolean"
+          },
+          "durationMin": {
+            "type": "integer"
+          },
+          "effect": {
+            "description": "Alias for effectId.",
+            "type": "string"
+          },
+          "effectId": {
+            "description": "Effect id/name for sendWithEffect.",
+            "type": "string"
+          },
+          "emoji": {
+            "type": "string"
+          },
+          "emojiName": {
+            "type": "string"
+          },
+          "endTime": {
+            "type": "string"
+          },
+          "eventName": {
+            "type": "string"
+          },
+          "eventType": {
+            "type": "string"
+          },
+          "fileId": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "forceDocument": {
+            "description": "Send image/GIF/video as document; avoids compression.",
+            "type": "boolean"
+          },
+          "fromMe": {
+            "type": "boolean"
+          },
+          "gatewayToken": {
+            "type": "string"
+          },
+          "gatewayUrl": {
+            "type": "string"
+          },
+          "gifPlayback": {
+            "type": "boolean"
+          },
+          "groupId": {
+            "type": "string"
+          },
+          "guildId": {
+            "type": "string"
+          },
+          "image": {
+            "description": "Event cover image URL/path.",
+            "type": "string"
+          },
+          "includeArchived": {
+            "type": "boolean"
+          },
+          "includeMembers": {
+            "type": "boolean"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "location": {
+            "type": "string"
+          },
+          "media": {
+            "description": "Media URL/path. data: use buffer.",
+            "type": "string"
+          },
+          "memberId": {
+            "type": "string"
+          },
+          "memberIdType": {
+            "type": "string"
+          },
+          "members": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "messageId": {
+            "description": "Target message id for read/react/edit/delete/pin/unpin. Reaction-like defaults current inbound id when available.",
+            "type": "string"
+          },
+          "message_id": {
+            "description": "snake_case alias of messageId; same defaults.",
+            "type": "string"
+          },
+          "mimeType": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "nsfw": {
+            "type": "boolean"
+          },
+          "openId": {
+            "type": "string"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "pageToken": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": "string"
+          },
+          "participant": {
+            "type": "string"
+          },
+          "pollDurationHours": {
+            "type": "integer"
+          },
+          "pollId": {
+            "type": "string"
+          },
+          "pollMulti": {
+            "type": "boolean"
+          },
+          "pollOption": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "pollOptionId": {
+            "description": "Poll answer id.",
+            "type": "string"
+          },
+          "pollOptionIds": {
+            "items": {
+              "description": "Poll answer ids for multiselect.",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "pollOptionIndex": {
+            "description": "1-based poll option number.",
+            "type": "integer"
+          },
+          "pollOptionIndexes": {
+            "items": {
+              "description": "1-based poll option numbers for multiselect.",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "pollQuestion": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer"
+          },
+          "query": {
+            "type": "string"
+          },
+          "quoteText": {
+            "description": "Telegram reply quote text.",
+            "type": "string"
+          },
+          "rateLimitPerUser": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "remove": {
+            "type": "boolean"
+          },
+          "replyTo": {
+            "type": "string"
+          },
+          "roleId": {
+            "type": "string"
+          },
+          "roleIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "silent": {
+            "type": "boolean"
+          },
+          "startTime": {
+            "type": "string"
+          },
+          "status": {
+            "description": "Bot status: online, dnd, idle, invisible.",
+            "type": "string"
+          },
+          "stickerDesc": {
+            "type": "string"
+          },
+          "stickerId": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "stickerName": {
+            "type": "string"
+          },
+          "stickerTags": {
+            "type": "string"
+          },
+          "target": {
+            "description": "Recipient/channel: E.164 for WhatsApp/Signal, Telegram chat id/@username, Discord/Slack/Mattermost <channelId|user:ID|channel:ID>, or iMessage handle/chat_id",
+            "type": "string"
+          },
+          "targetAuthor": {
+            "type": "string"
+          },
+          "targetAuthorUuid": {
+            "type": "string"
+          },
+          "targets": {
+            "items": {
+              "description": "Recipient/channel targets (same format as --target); accepts ids or names when the directory is available.",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "threadName": {
+            "type": "string"
+          },
+          "timeoutMs": {
+            "type": "integer"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "trackToolCalls": {
+            "description": "For current-message reaction, make reacted message the tool-progress reaction target.",
+            "type": "boolean"
+          },
+          "track_tool_calls": {
+            "description": "snake_case alias of trackToolCalls.",
+            "type": "boolean"
+          },
+          "unionId": {
+            "type": "string"
+          },
+          "until": {
+            "type": "string"
+          },
+          "userId": {
+            "description": "User id for member-info and channel-specific moderation or participant actions. For member-info, pass userId directly; the action does not accept target.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "tts",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::TtsToolSchema",
+      "parameters": {
+        "properties": {
+          "channel": {
+            "description": "Channel id; output-format hint.",
+            "type": "string"
+          },
+          "text": {
+            "description": "Text to speak.",
+            "type": "string"
+          },
+          "timeoutMs": {
+            "description": "Provider timeout ms.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "gateway",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::GatewayToolSchema",
+      "parameters": {
+        "properties": {
+          "action": {
+            "enum": [
+              "restart",
+              "config.get",
+              "config.schema.lookup",
+              "config.apply",
+              "config.patch",
+              "update.run"
+            ],
+            "type": "string"
+          },
+          "baseHash": {
+            "type": "string"
+          },
+          "continuationMessage": {
+            "type": "string"
+          },
+          "delayMs": {
+            "type": "integer"
+          },
+          "gatewayToken": {
+            "type": "string"
+          },
+          "gatewayUrl": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "raw": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "replacePaths": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "restartDelayMs": {
+            "type": "integer"
+          },
+          "sessionKey": {
+            "type": "string"
+          },
+          "timeoutMs": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "agents_list",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::AgentsListToolSchema",
+      "parameters": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "get_goal",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::Type.Object({})",
+      "parameters": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "create_goal",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::CreateGoalToolSchema",
+      "parameters": {
+        "properties": {
+          "objective": {
+            "description": "Concrete objective to pursue. Create only when explicitly requested.",
+            "type": "string"
+          },
+          "token_budget": {
+            "description": "Optional positive token budget for this goal.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "objective"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "update_goal",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::UpdateGoalToolSchema",
+      "parameters": {
+        "properties": {
+          "note": {
+            "description": "Short status note.",
+            "type": "string"
+          },
+          "status": {
+            "description": "complete | blocked.",
+            "enum": [
+              "complete",
+              "blocked"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "skill_workshop",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::SkillWorkshopToolSchema",
+      "parameters": {
+        "properties": {
+          "action": {
+            "description": "create = new skill; update = existing live skill; revise = existing pending proposal; list/inspect discover pending proposals (not filesystem search); apply/reject/quarantine are explicit lifecycle actions.",
+            "enum": [
+              "create",
+              "update",
+              "revise",
+              "list",
+              "inspect",
+              "apply",
+              "reject",
+              "quarantine"
+            ],
+            "type": "string"
+          },
+          "description": {
+            "description": "Skill description for create/update/revise; max 160 bytes. On update, concise text shortens the proposal listing entry.",
+            "type": "string"
+          },
+          "evidence": {
+            "description": "Short evidence or notes.",
+            "type": "string"
+          },
+          "goal": {
+            "description": "Proposal or improvement goal.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Maximum proposals to return for action=list. Defaults to 20.",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Skill/proposal name. Required for create; for inspect/revise when proposal_id is unknown, resolves a pending proposal or returns candidates.",
+            "type": "string"
+          },
+          "proposal_content": {
+            "description": "Full proposed procedure markdown for action=create, action=update, or action=revise. It will be stored as PROPOSAL.md. Keep under configured skills.workshop.maxSkillBytes; default max is 40000 bytes.",
+            "type": "string"
+          },
+          "proposal_id": {
+            "description": "Existing proposal id for action=inspect, action=revise, action=apply, action=reject, or action=quarantine.",
+            "type": "string"
+          },
+          "query": {
+            "description": "Optional query for action=list.",
+            "type": "string"
+          },
+          "reason": {
+            "description": "Optional reason for action=apply, action=reject, or action=quarantine.",
+            "type": "string"
+          },
+          "skill_name": {
+            "description": "Existing skill name or key for action=update.",
+            "type": "string"
+          },
+          "status": {
+            "description": "Optional proposal status filter for action=list.",
+            "enum": [
+              "pending",
+              "applied",
+              "rejected",
+              "quarantined",
+              "stale"
+            ],
+            "type": "string"
+          },
+          "support_files": {
+            "description": "Optional support files to store with the proposal.",
+            "items": {
+              "properties": {
+                "content": {
+                  "description": "Support file text content.",
+                  "type": "string"
+                },
+                "path": {
+                  "description": "Relative support file path under assets/, examples/, references/, scripts/, or templates/.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "content"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "update_plan",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::UpdatePlanToolSchema",
+      "parameters": {
+        "properties": {
+          "explanation": {
+            "description": "Short note: what changed.",
+            "type": "string"
+          },
+          "plan": {
+            "description": "Ordered steps; max one in_progress.",
+            "items": {
+              "properties": {
+                "status": {
+                  "description": "pending | in_progress | completed.",
+                  "enum": [
+                    "pending",
+                    "in_progress",
+                    "completed"
+                  ],
+                  "type": "string"
+                },
+                "step": {
+                  "description": "Short step.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "step",
+                "status"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "sessions_list",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::SessionsListToolSchema",
+      "parameters": {
+        "properties": {
+          "activeMinutes": {
+            "type": "integer"
+          },
+          "agentId": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "includeDerivedTitles": {
+            "type": "boolean"
+          },
+          "includeLastMessage": {
+            "type": "boolean"
+          },
+          "kinds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "label": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "messageLimit": {
+            "type": "integer"
+          },
+          "search": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "sessions_history",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::SessionsHistoryToolSchema",
+      "parameters": {
+        "properties": {
+          "includeTools": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "sessionKey": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionKey"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "sessions_send",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::SessionsSendToolSchema",
+      "parameters": {
+        "properties": {
+          "agentId": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "sessionKey": {
+            "type": "string"
+          },
+          "timeoutSeconds": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "sessions_spawn",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::createSessionsSpawnToolSchema({acpAvailable:false,threadAvailable:false})",
+      "parameters": {
+        "properties": {
+          "agentId": {
+            "type": "string"
+          },
+          "attachAs": {
+            "properties": {
+              "mountPath": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "attachments": {
+            "items": {
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "encoding": {
+                  "enum": [
+                    "utf8",
+                    "base64"
+                  ],
+                  "type": "string"
+                },
+                "mimeType": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "content"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "cleanup": {
+            "enum": [
+              "delete",
+              "keep"
+            ],
+            "type": "string"
+          },
+          "context": {
+            "description": "Native context. Omit/\"isolated\" for clean child; \"fork\" only when child needs requester transcript.",
+            "enum": [
+              "isolated",
+              "fork"
+            ],
+            "type": "string"
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "lightContext": {
+            "description": "Light bootstrap context; runtime=\"subagent\" only.",
+            "type": "boolean"
+          },
+          "mode": {
+            "enum": [
+              "run"
+            ],
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "runtime": {
+            "enum": [
+              "subagent"
+            ],
+            "type": "string"
+          },
+          "sandbox": {
+            "enum": [
+              "inherit",
+              "require"
+            ],
+            "type": "string"
+          },
+          "task": {
+            "type": "string"
+          },
+          "taskName": {
+            "description": "Stable alias for later targeting; lowercase letters/digits/underscores/hyphens, starts letter.",
+            "type": "string"
+          },
+          "thinking": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "sessions_yield",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::SessionsYieldToolSchema",
+      "parameters": {
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "subagents",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::SubagentsToolSchema",
+      "parameters": {
+        "properties": {
+          "action": {
+            "enum": [
+              "list"
+            ],
+            "type": "string"
+          },
+          "recentMinutes": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "session_status",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::SessionStatusToolSchema",
+      "parameters": {
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "sessionKey": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "web_search",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::WebSearchSchema",
+      "parameters": {
+        "properties": {
+          "count": {
+            "description": "Result count.",
+            "type": "number"
+          },
+          "country": {
+            "description": "2-letter country code.",
+            "type": "string"
+          },
+          "date_after": {
+            "description": "Published after YYYY-MM-DD.",
+            "type": "string"
+          },
+          "date_before": {
+            "description": "Published before YYYY-MM-DD.",
+            "type": "string"
+          },
+          "domain_filter": {
+            "description": "Perplexity domain filter.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "freshness": {
+            "description": "Time filter: day/week/month/year.",
+            "type": "string"
+          },
+          "language": {
+            "description": "ISO 639-1 language.",
+            "type": "string"
+          },
+          "max_tokens": {
+            "description": "Perplexity total token budget.",
+            "type": "number"
+          },
+          "max_tokens_per_page": {
+            "description": "Perplexity tokens per page.",
+            "type": "number"
+          },
+          "query": {
+            "description": "Search query.",
+            "type": "string"
+          },
+          "search_lang": {
+            "description": "Brave result language.",
+            "type": "string"
+          },
+          "ui_lang": {
+            "description": "Brave UI locale.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "web_fetch",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::WebFetchSchema",
+      "parameters": {
+        "properties": {
+          "extractMode": {
+            "default": "markdown",
+            "description": "Extract as markdown/text.",
+            "enum": [
+              "markdown",
+              "text"
+            ],
+            "type": "string"
+          },
+          "maxChars": {
+            "description": "Max chars returned; truncates.",
+            "type": "integer"
+          },
+          "url": {
+            "description": "HTTP(S) URL.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "image_generate",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::ImageGenerateToolSchema",
+      "parameters": {
+        "properties": {
+          "action": {
+            "description": "\"generate\" default, \"status\" active task, \"list\" providers/models.",
+            "type": "string"
+          },
+          "aspectRatio": {
+            "description": "Aspect ratio: 1:1, 2:1, 20:9, 19.5:9, 2:3, 3:2, 2.35:1, 3:4, 4:3, 4:5, 5:4, 9:16, 9:19.5, 9:20, 16:9, 21:9, 1:2, 4:1, 1:4, 8:1, 1:8.",
+            "type": "string"
+          },
+          "background": {
+            "description": "Background: transparent, opaque, auto. Transparent needs png/webp output.",
+            "enum": [
+              "transparent",
+              "opaque",
+              "auto"
+            ],
+            "type": "string"
+          },
+          "count": {
+            "description": "Image count 1-4.",
+            "type": "integer"
+          },
+          "fal": {
+            "properties": {
+              "creativity": {
+                "description": "fal Krea creativity: raw, low, medium, high.",
+                "enum": [
+                  "raw",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "filename": {
+            "description": "Output filename hint; basename preserved in managed media dir.",
+            "type": "string"
+          },
+          "image": {
+            "description": "Reference image path/URL for edit.",
+            "type": "string"
+          },
+          "images": {
+            "description": "Reference images for edit or style reference; max 14.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "model": {
+            "description": "Provider/model override, e.g. openai/gpt-image-2; transparent OpenAI: openai/gpt-image-1.5.",
+            "type": "string"
+          },
+          "openai": {
+            "properties": {
+              "background": {
+                "description": "OpenAI background: transparent, opaque, auto. Transparent needs png/webp; default model routes to gpt-image-1.5.",
+                "enum": [
+                  "transparent",
+                  "opaque",
+                  "auto"
+                ],
+                "type": "string"
+              },
+              "moderation": {
+                "description": "OpenAI moderation: low, auto.",
+                "enum": [
+                  "low",
+                  "auto"
+                ],
+                "type": "string"
+              },
+              "outputCompression": {
+                "description": "OpenAI jpeg/webp compression 0-100.",
+                "type": "integer"
+              },
+              "user": {
+                "description": "OpenAI stable end-user id.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "outputFormat": {
+            "description": "Output format: png, jpeg, webp.",
+            "enum": [
+              "png",
+              "jpeg",
+              "webp"
+            ],
+            "type": "string"
+          },
+          "prompt": {
+            "description": "Image prompt.",
+            "type": "string"
+          },
+          "quality": {
+            "description": "Quality: low, medium, high, auto.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "auto"
+            ],
+            "type": "string"
+          },
+          "resolution": {
+            "description": "Resolution: 1K, 2K, 4K; useful for Google.",
+            "type": "string"
+          },
+          "size": {
+            "description": "Size hint: 1024x1024, 1536x1024, 1024x1536, 2048x2048, 3840x2160.",
+            "type": "string"
+          },
+          "timeoutMs": {
+            "description": "Provider timeout ms (300000 tends to be a safe amount).",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "music_generate",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::MusicGenerateToolSchema",
+      "parameters": {
+        "properties": {
+          "action": {
+            "description": "\"generate\" default, \"status\" active task, \"list\" providers/models.",
+            "type": "string"
+          },
+          "durationSeconds": {
+            "description": "Target seconds; provider may clamp.",
+            "type": "integer"
+          },
+          "filename": {
+            "description": "Output filename hint; basename preserved in managed media dir.",
+            "type": "string"
+          },
+          "format": {
+            "description": "Output format: mp3, wav.",
+            "type": "string"
+          },
+          "image": {
+            "description": "Reference image path/URL.",
+            "type": "string"
+          },
+          "images": {
+            "description": "Reference images; max 10.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "instrumental": {
+            "description": "Instrumental-only toggle.",
+            "type": "boolean"
+          },
+          "lyrics": {
+            "description": "Exact sung lyrics only when the user supplies lyrics or asks for vocal words. For song/style requests, use prompt instead.",
+            "type": "string"
+          },
+          "model": {
+            "description": "Provider/model override, e.g. google/lyria-3-pro-preview.",
+            "type": "string"
+          },
+          "prompt": {
+            "description": "Music prompt: style, genre, mood, purpose.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "pdf",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::PdfToolSchema",
+      "parameters": {
+        "properties": {
+          "maxBytesMb": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "model": {
+            "type": "string"
+          },
+          "pages": {
+            "description": "Pages, e.g. \"1-5\", \"1,3,5-7\"; default all.",
+            "type": "string"
+          },
+          "password": {
+            "description": "Password for encrypted PDFs.",
+            "type": "string"
+          },
+          "pdf": {
+            "description": "One PDF path/URL.",
+            "type": "string"
+          },
+          "pdfs": {
+            "description": "PDF paths/URLs; max 10.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "prompt": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "video_generate",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::createVideoGenerateToolSchema({includeAudioReferences:false})",
+      "parameters": {
+        "properties": {
+          "action": {
+            "description": "\"generate\" default, \"status\" active task, \"list\" providers/models.",
+            "type": "string"
+          },
+          "aspectRatio": {
+            "description": "Aspect ratio: 1:1, 16:9, 9:16, \"adaptive\", or provider value; unsupported normalized/ignored.",
+            "type": "string"
+          },
+          "audio": {
+            "description": "Generated-audio toggle.",
+            "type": "boolean"
+          },
+          "durationSeconds": {
+            "description": "Target seconds; may round to nearest supported duration.",
+            "type": "integer"
+          },
+          "filename": {
+            "description": "Output filename hint; basename preserved in managed media dir.",
+            "type": "string"
+          },
+          "image": {
+            "description": "One reference image path/URL.",
+            "type": "string"
+          },
+          "imageRoles": {
+            "description": "`image` + `images` roles by index after de-dupe. Values: first_frame, last_frame, reference_image; empty string leaves unset.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "images": {
+            "description": "Reference images; max 9.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "model": {
+            "description": "Provider/model override, e.g. qwen/wan2.6-t2v.",
+            "type": "string"
+          },
+          "prompt": {
+            "description": "Video prompt.",
+            "type": "string"
+          },
+          "providerOptions": {
+            "description": "Provider JSON options, e.g. {\"seed\":42}. Keys/types must match provider capabilities; mismatch skips candidate. Use action=list for accepted keys.",
+            "type": "object"
+          },
+          "resolution": {
+            "description": "Resolution: 360P, 480P, 540P, 720P, 768P, 1080P, 4K, or provider value; unsupported normalized/ignored.",
+            "type": "string"
+          },
+          "size": {
+            "description": "Size hint, e.g. 1280x720, 1920x1080.",
+            "type": "string"
+          },
+          "timeoutMs": {
+            "description": "Provider timeout ms.",
+            "type": "integer"
+          },
+          "video": {
+            "description": "One reference video path/URL.",
+            "type": "string"
+          },
+          "videoRoles": {
+            "description": "`video` + `videos` roles by index after de-dupe. Value: reference_video; empty string leaves unset.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "videos": {
+            "description": "Reference videos; max 4.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "watermark": {
+            "description": "Watermark toggle.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "kind": "builtin",
+      "name": "image",
+      "source": "dist/openclaw-tools-KulZ1cdH.js::createImageTool.parameters",
+      "parameters": {
+        "properties": {
+          "image": {
+            "description": "One image path/URL.",
+            "type": "string"
+          },
+          "images": {
+            "description": "Image paths/URLs; maxImages default 20.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "maxBytesMb": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "maxImages": {
+            "type": "integer"
+          },
+          "model": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+mode: dark
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ✓ Kept v1.4.2 and left the background service running
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ✓ Kept v1.4.2 and left the background service running
+  ✗ Download failed. Retry 'w8ro update'. (download_failed)
+mode: plain
+w8ro update: Kept v1.4.2 and left the background service running
+w8ro update: error: Download failed. Retry 'w8ro update'. (download_failed)

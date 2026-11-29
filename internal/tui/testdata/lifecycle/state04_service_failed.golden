@@ -1,0 +1,60 @@
+mode: dark
+[1mw8ro[m v1.4.2 · install
+---
+[1mw8ro[m v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+---
+[1mw8ro[m v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ✓ Updated PATH in ~/.zshrc
+---
+[1mw8ro[m v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ✓ Updated PATH in ~/.zshrc
+  ✗ Service did not start. Run 'w8ro service status'. (service_failed)
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · install[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · install[m
+  [38;2;27;113;76m✓[m Installed binary to ~/.local/bin/w8ro
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · install[m
+  [38;2;27;113;76m✓[m Installed binary to ~/.local/bin/w8ro
+  [38;2;27;113;76m✓[m Updated PATH in ~/.zshrc
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · install[m
+  [38;2;27;113;76m✓[m Installed binary to ~/.local/bin/w8ro
+  [38;2;27;113;76m✓[m Updated PATH in ~/.zshrc
+  [38;2;151;38;34m✗[m Service did not start. Run 'w8ro service status'. (service_failed)
+mode: nocolor
+w8ro v1.4.2 · install
+---
+w8ro v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+---
+w8ro v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ✓ Updated PATH in ~/.zshrc
+---
+w8ro v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ✓ Updated PATH in ~/.zshrc
+  ✗ Service did not start. Run 'w8ro service status'. (service_failed)
+mode: ascii
+[1mw8ro[m v1.4.2 - install
+---
+[1mw8ro[m v1.4.2 - install
+  [ok] Installed binary to ~/.local/bin/w8ro
+---
+[1mw8ro[m v1.4.2 - install
+  [ok] Installed binary to ~/.local/bin/w8ro
+  [ok] Updated PATH in ~/.zshrc
+---
+[1mw8ro[m v1.4.2 - install
+  [ok] Installed binary to ~/.local/bin/w8ro
+  [ok] Updated PATH in ~/.zshrc
+  [x] Service did not start. Run 'w8ro service status'. (service_failed)
+mode: plain
+w8ro install: Installed binary to ~/.local/bin/w8ro
+w8ro install: Updated PATH in ~/.zshrc
+w8ro install: error: Service did not start. Run 'w8ro service status'. (service_failed)

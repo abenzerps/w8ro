@@ -1,0 +1,36 @@
+ w8ro.com test-version                                                                                Service ● Running
+ API http://127.0.0.1:8765/v1                                                  Routing Automatic · 2 accounts available
+
+ Quota Status
+ Refresh All
+
+ Account                  Provider           Pool          pulse                          cycle
+ alpha@example.invalid    Sentinel Provider  Alpha pool    ━━━━━━━━━━━━━━━━━━╸  99% ↻ 3h  ━━━━━━━━━━━━━━━━━━╸  96% ↻ 3d
+                                             Bravo pool    ━━━━━━━━━━━━━━━━━╸─  93% ↻ 3h  ━━━━━━━━━━━━━━━━━╸─  90% ↻ 3d
+                                             Charlie pool  —                              ━━━━━━━━━━━━━━━━╸──  87% ↻ 3d
+
+ bravo@example.invalid    Sentinel Provider  Alpha pool    ━━━━━━━━━━━━━━━╸───  84% ↻ 3h  ━━━━━━━━━━━━━━━╸───  81% ↻ 3d
+                                             Bravo pool    ━━━━━━━━━━━━━━╸────  78% ↻ 3h  ━━━━━━━━━━━━━━╸────  75% ↻ 3d
+                                             Charlie pool  —                              ━━━━━━━━━━━━━╸─────  72% ↻ 3d
+
+ charlie@example.invalid  Second Provider    Alpha pool    ━━━━━━━━━━━━━╸─────  69% ↻ 3h  ━━━━━━━━━━━━╸──────  66% ↻ 3d
+                                             Bravo pool    ━━━━━━━━━━━╸───────  63% ↻ 3h  ━━━━━━━━━━━╸───────  60% ↻ 3d
+                                             Charlie pool  —                              ━━━━━━━━━━╸────────  57% ↻ 3d
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Enter Select                                                                                            ? Help  Esc Back

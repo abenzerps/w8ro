@@ -1,0 +1,29 @@
+mode: dark
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+
+  Next: verify the checksum, install it, and restart the service.
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ● Downloading v1.5.0
+
+  Next: verify the checksum, install it, and restart the service.
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ● Downloading v1.5.0  3.4 MB
+
+  Next: verify the checksum, install it, and restart the service.
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ○ Downloading v1.5.0  3.4 MB
+
+  Next: verify the checksum, install it, and restart the service.
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified
+
+  Next: verify the checksum, install it, and restart the service.
+mode: plain
+w8ro update: Downloaded v1.5.0 (darwin/arm64) - SHA-256 verified
+w8ro update: next: verify the checksum, install it, and restart the service.

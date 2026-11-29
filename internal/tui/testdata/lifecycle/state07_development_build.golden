@@ -1,0 +1,22 @@
+mode: dark
+[1mw8ro[m v0.0.0-dev · update
+---
+[1mw8ro[m v0.0.0-dev · update
+  ✓ This is a development build; updates are disabled.
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v0.0.0-dev · update[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v0.0.0-dev · update[m
+  [38;2;27;113;76m✓[m This is a development build; updates are disabled.
+mode: nocolor
+w8ro v0.0.0-dev · update
+---
+w8ro v0.0.0-dev · update
+  ✓ This is a development build; updates are disabled.
+mode: ascii
+[1mw8ro[m v0.0.0-dev - update
+---
+[1mw8ro[m v0.0.0-dev - update
+  [ok] This is a development build; updates are disabled.
+mode: plain
+w8ro update: This is a development build; updates are disabled.

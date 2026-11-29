@@ -1,0 +1,191 @@
+mode: dark
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ● Downloading v1.5.0
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified (1.4s)
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified (1.4s)
+  ✓ Replaced binary at ~/.local/bin/w8ro
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified (1.4s)
+  ✓ Replaced binary at ~/.local/bin/w8ro
+  ✓ Restarted background service (com.w8ro.gateway)
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified (1.4s)
+  ✓ Replaced binary at ~/.local/bin/w8ro
+  ✓ Restarted background service (com.w8ro.gateway)
+  ✓ Health check passed (version v1.5.0, serving)
+
+  Next: nothing to do.
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 → v1.5.0 · update[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 → v1.5.0 · update[m
+
+  [38;2;92;100;112mNext:[m nothing to do.
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 → v1.5.0 · update[m
+  ● Downloading v1.5.0
+
+  [38;2;92;100;112mNext:[m nothing to do.
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 → v1.5.0 · update[m
+  [38;2;27;113;76m✓[m Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified[38;2;92;100;112m (1.4s)[m
+
+  [38;2;92;100;112mNext:[m nothing to do.
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 → v1.5.0 · update[m
+  [38;2;27;113;76m✓[m Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified[38;2;92;100;112m (1.4s)[m
+  [38;2;27;113;76m✓[m Replaced binary at ~/.local/bin/w8ro
+
+  [38;2;92;100;112mNext:[m nothing to do.
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 → v1.5.0 · update[m
+  [38;2;27;113;76m✓[m Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified[38;2;92;100;112m (1.4s)[m
+  [38;2;27;113;76m✓[m Replaced binary at ~/.local/bin/w8ro
+  [38;2;27;113;76m✓[m Restarted background service (com.w8ro.gateway)
+
+  [38;2;92;100;112mNext:[m nothing to do.
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 → v1.5.0 · update[m
+  [38;2;27;113;76m✓[m Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified[38;2;92;100;112m (1.4s)[m
+  [38;2;27;113;76m✓[m Replaced binary at ~/.local/bin/w8ro
+  [38;2;27;113;76m✓[m Restarted background service (com.w8ro.gateway)
+  [38;2;27;113;76m✓[m Health check passed (version v1.5.0, serving)
+
+  [38;2;92;100;112mNext:[m nothing to do.
+mode: nocolor
+w8ro v1.4.2 → v1.5.0 · update
+---
+w8ro v1.4.2 → v1.5.0 · update
+
+  Next: nothing to do.
+---
+w8ro v1.4.2 → v1.5.0 · update
+  ● Downloading v1.5.0
+
+  Next: nothing to do.
+---
+w8ro v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified (1.4s)
+
+  Next: nothing to do.
+---
+w8ro v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified (1.4s)
+  ✓ Replaced binary at ~/.local/bin/w8ro
+
+  Next: nothing to do.
+---
+w8ro v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified (1.4s)
+  ✓ Replaced binary at ~/.local/bin/w8ro
+  ✓ Restarted background service (com.w8ro.gateway)
+
+  Next: nothing to do.
+---
+w8ro v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified (1.4s)
+  ✓ Replaced binary at ~/.local/bin/w8ro
+  ✓ Restarted background service (com.w8ro.gateway)
+  ✓ Health check passed (version v1.5.0, serving)
+
+  Next: nothing to do.
+mode: ascii
+[1mw8ro[m v1.4.2 -> v1.5.0 - update
+---
+[1mw8ro[m v1.4.2 -> v1.5.0 - update
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 -> v1.5.0 - update
+  * Downloading v1.5.0
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 -> v1.5.0 - update
+  [ok] Downloaded v1.5.0 (darwin/arm64) - SHA-256 verified (1.4s)
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 -> v1.5.0 - update
+  [ok] Downloaded v1.5.0 (darwin/arm64) - SHA-256 verified (1.4s)
+  [ok] Replaced binary at ~/.local/bin/w8ro
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 -> v1.5.0 - update
+  [ok] Downloaded v1.5.0 (darwin/arm64) - SHA-256 verified (1.4s)
+  [ok] Replaced binary at ~/.local/bin/w8ro
+  [ok] Restarted background service (com.w8ro.gateway)
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 -> v1.5.0 - update
+  [ok] Downloaded v1.5.0 (darwin/arm64) - SHA-256 verified (1.4s)
+  [ok] Replaced binary at ~/.local/bin/w8ro
+  [ok] Restarted background service (com.w8ro.gateway)
+  [ok] Health check passed (version v1.5.0, serving)
+
+  Next: nothing to do.
+mode: ansi256
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ● Downloading v1.5.0
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified (1.4s)
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified (1.4s)
+  ✓ Replaced binary at ~/.local/bin/w8ro
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified (1.4s)
+  ✓ Replaced binary at ~/.local/bin/w8ro
+  ✓ Restarted background service (com.w8ro.gateway)
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 → v1.5.0 · update
+  ✓ Downloaded v1.5.0 (darwin/arm64) · SHA-256 verified (1.4s)
+  ✓ Replaced binary at ~/.local/bin/w8ro
+  ✓ Restarted background service (com.w8ro.gateway)
+  ✓ Health check passed (version v1.5.0, serving)
+
+  Next: nothing to do.
+mode: plain
+w8ro update: Downloaded v1.5.0 (darwin/arm64) - SHA-256 verified (1.4s)
+w8ro update: Replaced binary at ~/.local/bin/w8ro
+w8ro update: Restarted background service (com.w8ro.gateway)
+w8ro update: Health check passed (version v1.5.0, serving)
+w8ro update: next: nothing to do.

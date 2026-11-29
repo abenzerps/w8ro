@@ -1,0 +1,47 @@
+mode: dark
+[1mw8ro[m v1.4.2 · update check
+---
+[1mw8ro[m v1.4.2 · update check
+
+  Next: run 'w8ro update' to upgrade.
+---
+[1mw8ro[m v1.4.2 · update check
+  ! Update available: v1.4.2 → v1.5.0
+
+  Next: run 'w8ro update' to upgrade.
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update check[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update check[m
+
+  [38;2;92;100;112mNext:[m run 'w8ro update' to upgrade.
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update check[m
+  [38;2;143;84;6m![m Update available: v1.4.2 → v1.5.0
+
+  [38;2;92;100;112mNext:[m run 'w8ro update' to upgrade.
+mode: nocolor
+w8ro v1.4.2 · update check
+---
+w8ro v1.4.2 · update check
+
+  Next: run 'w8ro update' to upgrade.
+---
+w8ro v1.4.2 · update check
+  ! Update available: v1.4.2 → v1.5.0
+
+  Next: run 'w8ro update' to upgrade.
+mode: ascii
+[1mw8ro[m v1.4.2 - update check
+---
+[1mw8ro[m v1.4.2 - update check
+
+  Next: run 'w8ro update' to upgrade.
+---
+[1mw8ro[m v1.4.2 - update check
+  [!] Update available: v1.4.2 -> v1.5.0
+
+  Next: run 'w8ro update' to upgrade.
+mode: plain
+w8ro update check: warning: Update available: v1.4.2 -> v1.5.0
+w8ro update check: next: run 'w8ro update' to upgrade.

@@ -1,0 +1,370 @@
+{
+  "terminal": {
+    "type": "object",
+    "properties": {
+      "command": {
+        "type": "string",
+        "description": "The shell command to execute"
+      },
+      "background": {
+        "type": "boolean",
+        "description": "Keep running after this call returns; returns a session_id.",
+        "default": false
+      },
+      "timeout": {
+        "type": "integer",
+        "description": "Max seconds (default 180, foreground max 600). Finishing early returns at once, so set it generously. Above 600s the command runs as a tracked background process with notify_on_complete=true (the result says so; do not re-run it).",
+        "minimum": 1
+      },
+      "workdir": {
+        "type": "string",
+        "description": "Absolute working directory for this command only."
+      },
+      "pty": {
+        "type": "boolean",
+        "description": "With background=true: pseudo-terminal for interactive CLIs (REPLs, coding agents); drive it with process_manage write/submit. Local backend only.",
+        "default": false
+      },
+      "notify": {
+        "description": "With background=true. true: one notification on exit; use it for anything that ends (builds, tests, deploys), or the job runs silently. ['pattern', ...]: notify when a line matches, only for one-shot readiness on processes that never exit; rate-limited. Omit for servers/daemons.",
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "heartbeat": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0,
+        "description": "With background=true: also notify every N seconds (min 60) with new output; quiet ticks are skipped. For bounded jobs you must react to mid-run, never servers. Implies notify=true; 0 = off."
+      },
+      "persist_on_release": {
+        "type": "boolean",
+        "default": false,
+        "description": "With background=true: survive session end, /new, compression and other cleanup (not host exit). Only for jobs the user explicitly wants to outlive the conversation."
+      }
+    },
+    "required": [
+      "command"
+    ]
+  },
+  "skill_manage": {
+    "type": "object",
+    "properties": {
+      "operations": {
+        "type": "array",
+        "description": "Ordered ops; each names its target skill (lowercase, hyphens/underscores, max 64 chars). Each action is its own shape; another action's text slot is invalid.",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "create"
+                  ]
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Full SKILL.md text (YAML frontmatter + markdown body)."
+                },
+                "category": {
+                  "type": "string",
+                  "description": "Optional category subdir (e.g. 'devops')."
+                }
+              },
+              "required": [
+                "name",
+                "action",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "patch"
+                  ]
+                },
+                "old_string": {
+                  "type": "string",
+                  "description": "Text to find (same matching semantics as the patch tool)."
+                },
+                "new_string": {
+                  "type": "string",
+                  "description": "Replacement; empty string deletes the match."
+                },
+                "replace_all": {
+                  "type": "boolean",
+                  "description": "Replace all occurrences (default false)."
+                },
+                "file_path": {
+                  "type": "string",
+                  "description": "Optional supporting file (write_file's shape); default SKILL.md."
+                }
+              },
+              "required": [
+                "name",
+                "action",
+                "old_string",
+                "new_string"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "patch"
+                  ]
+                },
+                "content": {
+                  "type": "string",
+                  "description": "Full SKILL.md rewrite (REPLACES the whole file; last resort)."
+                }
+              },
+              "required": [
+                "name",
+                "action",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "write_file"
+                  ]
+                },
+                "file_path": {
+                  "type": "string",
+                  "description": "Path RELATIVE to the skill's own directory, e.g. 'references/api.md' — no leading slash, never absolute; first segment references/, templates/, scripts/, or assets/."
+                },
+                "file_content": {
+                  "type": "string",
+                  "description": "Full text of the supporting file."
+                }
+              },
+              "required": [
+                "name",
+                "action",
+                "file_path",
+                "file_content"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "remove_file"
+                  ]
+                },
+                "file_path": {
+                  "type": "string",
+                  "description": "Supporting file (write_file's shape)."
+                }
+              },
+              "required": [
+                "name",
+                "action",
+                "file_path"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "delete"
+                  ]
+                },
+                "absorbed_into": {
+                  "type": "string",
+                  "description": "Curator consolidation only: umbrella skill that absorbed this one (must exist)."
+                }
+              },
+              "required": [
+                "name",
+                "action"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "required": [
+      "operations"
+    ]
+  },
+  "browser_cdp": {
+    "type": "object",
+    "properties": {
+      "method": {
+        "type": "string",
+        "description": "CDP method name, e.g. 'Target.getTargets', 'Runtime.evaluate', 'Page.handleJavaScriptDialog'."
+      },
+      "params": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": {},
+        "description": "Method-specific parameters as a JSON object. Omit or pass {} for methods that take no parameters."
+      },
+      "target_id": {
+        "type": "string",
+        "description": "Optional. Target/tab ID from Target.getTargets result (each entry's 'targetId'). Use for page-level methods at the top-level tab scope. Mutually exclusive with frame_id."
+      },
+      "frame_id": {
+        "type": "string",
+        "description": "Optional. Out-of-process iframe (OOPIF) frame_id from browser_snapshot.frame_tree.children[] where is_oopif=true. When set, routes the call through the CDP supervisor's live session for that iframe. Essential for Runtime.evaluate inside cross-origin iframes, especially on Browserbase where fresh per-call CDP connections can't keep up with signed URL rotation. For same-origin iframes, use parent contentWindow/contentDocument from Runtime.evaluate at the top-level page instead."
+      },
+      "timeout": {
+        "type": "number",
+        "default": 30,
+        "description": "Timeout in seconds (default 30, max 300)."
+      }
+    },
+    "required": [
+      "method"
+    ]
+  },
+  "memory": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "add",
+          "patch",
+          "remove"
+        ],
+        "description": "The action to perform (single-op shape). Omit when using 'operations'."
+      },
+      "target": {
+        "type": "string",
+        "enum": [
+          "memory",
+          "user"
+        ],
+        "description": "Which memory store: 'memory' for personal notes, 'user' for user profile."
+      },
+      "content": {
+        "type": "string",
+        "description": "Required for 'add' and 'patch'. For 'add', the new entry. For 'patch', the text that replaces old_text; the rest of the entry is kept. Alias: 'new_text'."
+      },
+      "old_text": {
+        "type": "string",
+        "description": "REQUIRED for 'patch' and 'remove': text from one entry. 'patch' replaces exactly this span (it must occur once in the entry); 'remove' deletes the whole entry. Omit for 'add'."
+      },
+      "new_text": {
+        "type": "string",
+        "description": "Alias for 'content'. If both are set, 'content' wins."
+      },
+      "operations": {
+        "type": "array",
+        "description": "Batch shape: a list of operations applied atomically in one call against the final char budget. Preferred when making multiple changes or consolidating to make room. Each item is {action, content?, old_text?}.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "add",
+                "patch",
+                "remove"
+              ]
+            },
+            "content": {
+              "type": "string",
+              "description": "Required for add and patch, as 'content' above."
+            },
+            "new_text": {
+              "type": "string",
+              "description": "Alias for 'content' in a batch op."
+            },
+            "old_text": {
+              "type": "string",
+              "description": "As 'old_text' above."
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "target"
+    ]
+  },
+  "tool_call": {
+    "type": "object",
+    "properties": {
+      "calls": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Exact tool name to invoke."
+            },
+            "arguments": {
+              "type": "object",
+              "description": "Arguments matching the tool schema.",
+              "properties": {}
+            }
+          },
+          "required": [
+            "name",
+            "arguments"
+          ]
+        },
+        "description": "One or more independent deferred tool invocations."
+      }
+    },
+    "required": [
+      "calls"
+    ]
+  }
+}

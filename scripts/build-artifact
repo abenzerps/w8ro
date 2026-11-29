@@ -1,0 +1,341 @@
+#!/bin/sh
+
+set -eu
+
+fail() {
+	printf 'w8ro build artifact: %s\n' "$1" >&2
+	exit 1
+}
+
+usage() {
+	printf 'Usage: %s --repository-root <path> --output <path> --source-commit <sha> --version <version> --source-date-epoch <seconds> --goos <goos> --goarch <goarch> --goarm64 <level> --gocache <path> --gotmpdir <path> [--overlay <path>]\n' "$0" >&2
+	exit 2
+}
+
+repository_root=
+output_path=
+source_commit=
+product_version=
+source_date_epoch=
+target_goos=
+target_goarch=
+target_goarm64=
+target_goarm64_set=false
+gocache=
+gotmpdir=
+overlay_path=
+test_channel_origin=
+test_channel_ca=
+test_channel_origin_set=false
+test_channel_ca_set=false
+
+while [ "$#" -gt 0 ]; do
+	case "$1" in
+	--repository-root | --output | --source-commit | --version | --source-date-epoch | --goos | --goarch | --goarm64 | --gocache | --gotmpdir | --overlay | --test-channel-origin | --test-channel-ca)
+		[ "$#" -ge 2 ] || usage
+		option=$1
+		value=$2
+		shift 2
+		case "$option" in
+		--repository-root) [ -z "$repository_root" ] || usage; repository_root=$value ;;
+		--output) [ -z "$output_path" ] || usage; output_path=$value ;;
+		--source-commit) [ -z "$source_commit" ] || usage; source_commit=$value ;;
+		--version) [ -z "$product_version" ] || usage; product_version=$value ;;
+		--source-date-epoch) [ -z "$source_date_epoch" ] || usage; source_date_epoch=$value ;;
+		--goos) [ -z "$target_goos" ] || usage; target_goos=$value ;;
+		--goarch) [ -z "$target_goarch" ] || usage; target_goarch=$value ;;
+		--goarm64) [ "$target_goarm64_set" = false ] || usage; target_goarm64=$value; target_goarm64_set=true ;;
+		--gocache) [ -z "$gocache" ] || usage; gocache=$value ;;
+		--gotmpdir) [ -z "$gotmpdir" ] || usage; gotmpdir=$value ;;
+		--overlay) [ -z "$overlay_path" ] || usage; overlay_path=$value ;;
+        --test-channel-origin) [ "$test_channel_origin_set" = false ] || usage; test_channel_origin=$value; test_channel_origin_set=true ;;
+        --test-channel-ca) [ "$test_channel_ca_set" = false ] || usage; test_channel_ca=$value; test_channel_ca_set=true ;;
+		esac
+		;;
+	*) usage ;;
+	esac
+done
+
+[ -n "$repository_root" ] || usage
+[ -n "$output_path" ] || usage
+[ -n "$source_commit" ] || usage
+[ -n "$product_version" ] || usage
+[ -n "$source_date_epoch" ] || usage
+[ -n "$target_goos" ] || usage
+[ -n "$target_goarch" ] || usage
+[ "$target_goarm64_set" = true ] || usage
+[ -n "$gocache" ] || usage
+[ -n "$gotmpdir" ] || usage
+
+if [ "$test_channel_origin_set" != "$test_channel_ca_set" ]; then
+    fail "test channel inputs must be paired"
+fi
+if [ "$test_channel_origin_set" = true ]; then
+    [ -n "$test_channel_origin" ] && [ -n "$test_channel_ca" ] || fail "test channel inputs are empty"
+fi
+
+for absolute_path in "$repository_root" "$output_path" "$gocache" "$gotmpdir"; do
+	case "$absolute_path" in
+	/*) ;;
+	*) fail "build paths must be absolute" ;;
+	esac
+done
+if [ -n "$overlay_path" ]; then
+	case "$overlay_path" in
+	/*) ;;
+	*) fail "overlay path must be absolute" ;;
+	esac
+	if [ ! -f "$overlay_path" ] || [ -L "$overlay_path" ]; then
+		fail "overlay must be a regular file"
+	fi
+fi
+if [ ! -d "$repository_root" ] || [ ! -f "$repository_root/go.mod" ]; then
+	fail "repository root is invalid"
+fi
+if [ ! -d "$gocache" ] || [ ! -d "$gotmpdir" ]; then
+	fail "build cache roots are unavailable"
+fi
+case "$source_commit" in
+*[!0-9a-f]*) fail "source commit must be exactly 40 lowercase hexadecimal characters" ;;
+esac
+if [ "${#source_commit}" -ne 40 ]; then
+	fail "source commit must be exactly 40 lowercase hexadecimal characters"
+fi
+case "$source_date_epoch" in
+"" | *[!0-9]*) fail "source commit timestamp is invalid" ;;
+esac
+# The build definition only carries the version into the linker inputs; the
+# release grammar is owned by the bound build consumer. It still refuses any
+# value that could escape the single linker flag argument or the version shape.
+case "$product_version" in
+v*) ;;
+*) fail "product version must start with v" ;;
+esac
+case "$product_version" in
+*[!0-9A-Za-z.-]*) fail "product version must contain only version characters" ;;
+esac
+
+for target_value in "$target_goos" "$target_goarch"; do
+	case "$target_value" in
+	*[!A-Za-z0-9_.-]*) fail "target input is invalid" ;;
+	esac
+done
+case "$target_goarm64" in
+*[!A-Za-z0-9_.-]*) fail "target input is invalid" ;;
+esac
+
+if ! required_toolchain=$(awk '
+	$1 == "toolchain" { value = $2; count++ }
+	END {
+		if (count != 1) {
+			exit 1
+		}
+		print value
+	}
+' "$repository_root/go.mod"); then
+	fail "go.mod must declare exactly one pinned toolchain"
+fi
+case "$required_toolchain" in
+go[0-9]*.[0-9]*.[0-9]*) ;;
+*) fail "pinned Go toolchain declaration is invalid" ;;
+esac
+
+if ! bootstrap_go=$(command -v go); then
+	fail "Go is unavailable"
+fi
+if ! bootstrap_toolchain=$(env \
+	GOENV=off \
+	GOFLAGS= \
+	GOROOT= \
+	GOTOOLCHAIN=local \
+	GOTELEMETRY=off \
+	GOWORK=off \
+	"$bootstrap_go" env GOVERSION
+); then
+	fail "cannot resolve the bootstrap Go toolchain"
+fi
+
+pinned_go=$bootstrap_go
+if [ "$bootstrap_toolchain" != "$required_toolchain" ]; then
+	if ! bootstrap_module_cache=$(env \
+		GOENV=off \
+		GOFLAGS= \
+		GOROOT= \
+		GOTOOLCHAIN=local \
+		GOTELEMETRY=off \
+		GOWORK=off \
+		"$bootstrap_go" env GOMODCACHE
+	); then
+		fail "cannot resolve the local module cache"
+	fi
+	if ! host_goos=$(env GOENV=off GOFLAGS= GOROOT= GOTOOLCHAIN=local GOWORK=off "$bootstrap_go" env GOHOSTOS) ||
+		! host_goarch=$(env GOENV=off GOFLAGS= GOROOT= GOTOOLCHAIN=local GOWORK=off "$bootstrap_go" env GOHOSTARCH); then
+		fail "cannot resolve the host Go target"
+	fi
+	pinned_go=$bootstrap_module_cache/golang.org/toolchain@v0.0.1-$required_toolchain.$host_goos-$host_goarch/bin/go
+fi
+if [ ! -x "$pinned_go" ]; then
+	fail "pinned Go toolchain $required_toolchain is not installed locally"
+fi
+if ! actual_toolchain=$(env \
+	GOENV=off \
+	GOFLAGS= \
+	GOROOT= \
+	GOTOOLCHAIN=local \
+	GOTELEMETRY=off \
+	GOWORK=off \
+	"$pinned_go" env GOVERSION
+); then
+	fail "cannot verify the pinned Go toolchain"
+fi
+if [ "$actual_toolchain" != "$required_toolchain" ]; then
+	fail "selected Go toolchain does not match $required_toolchain"
+fi
+
+if ! module_cache=$(env \
+	GOENV=off \
+	GOFLAGS= \
+	GOROOT= \
+	GOTOOLCHAIN=local \
+	GOTELEMETRY=off \
+	GOWORK=off \
+	"$pinned_go" env GOMODCACHE
+); then
+	fail "cannot resolve the local module cache"
+fi
+case "$module_cache" in
+/*) ;;
+*) fail "local module cache path is invalid" ;;
+esac
+if [ ! -d "$module_cache" ]; then
+	fail "local module cache is unavailable"
+fi
+
+build_home=$gotmpdir/home
+build_gopath=$gotmpdir/gopath
+umask 077
+if ! mkdir -p "$build_home" "$build_gopath"; then
+	fail "cannot create hermetic build directories"
+fi
+
+signing_environment() {
+	/usr/bin/env -i PATH=/usr/bin:/bin HOME="$build_home" TMPDIR="$gotmpdir" \
+		CODESIGN_ALLOCATE="$darwin_allocate" "$@"
+}
+
+admit_signing_tool() {
+	[ -f "$1" ] && [ ! -L "$1" ] && [ -x "$1" ] || fail "darwin_signing_tool_unavailable"
+	[ "$("$darwin_stat" -f %u "$1")" = 0 ] || fail "darwin_signing_tool_unavailable"
+	tool_mode=$("$darwin_stat" -f %Lp "$1") || fail "darwin_signing_tool_unavailable"
+	case "$tool_mode" in
+	"" | *[!0-7]*) fail "darwin_signing_tool_unavailable" ;;
+	esac
+	[ "$((0$tool_mode & 0022))" -eq 0 ] || fail "darwin_signing_tool_unavailable"
+}
+
+build_output_path=$output_path
+if [ "$target_goos" = darwin ]; then
+	darwin_uname=/usr/bin/uname
+	darwin_stat=/usr/bin/stat
+	darwin_codesign=/usr/bin/codesign
+	darwin_allocate=/usr/bin/codesign_allocate
+	darwin_xcrun=/usr/bin/xcrun
+	[ "$("$darwin_uname" -s)" = Darwin ] || fail "darwin_host_required"
+	admit_signing_tool "$darwin_codesign"
+	admit_signing_tool "$darwin_allocate"
+	admit_signing_tool "$darwin_xcrun"
+	if ! developer_allocate=$(signing_environment "$darwin_xcrun" --find codesign_allocate 2>/dev/null); then
+		fail "darwin_developer_tools_unavailable"
+	fi
+	case "$developer_allocate" in
+	/*) ;;
+	*) fail "darwin_developer_tools_unavailable" ;;
+	esac
+	[ -f "$developer_allocate" ] && [ -x "$developer_allocate" ] || fail "darwin_developer_tools_unavailable"
+	if ! signing_root=$(/usr/bin/mktemp -d "$gotmpdir/.w8ro-sign.XXXXXXXX"); then
+		fail "darwin_signing_workspace_failed"
+	fi
+	trap '/bin/rm -rf "$signing_root"' EXIT
+	trap 'exit 1' HUP INT TERM
+	build_output_path=$signing_root/w8ro
+fi
+
+if [ "$test_channel_origin_set" = true ]; then
+    env -i PATH="$PATH" HOME="$build_home" GOENV=off GOFLAGS= GOWORK=off GOTOOLCHAIN=local \
+        GOTELEMETRY=off GOPROXY=off GOSUMDB=off GOMODCACHE="$module_cache" GOCACHE="$gocache" GOTMPDIR="$gotmpdir" TMPDIR="$gotmpdir" \
+        "$pinned_go" -C "$repository_root" run -tags channeltest ./scripts/localrehearsal validate \
+        --version "$product_version" --origin "$test_channel_origin" --ca "$test_channel_ca" || fail "test channel configuration is invalid"
+fi
+
+set -- \
+	build \
+	-mod=readonly \
+	-pgo=off \
+	-buildmode=exe \
+	-compiler=gc \
+	-trimpath \
+	-buildvcs=false
+if [ -n "$overlay_path" ]; then
+	set -- "$@" -overlay "$overlay_path"
+fi
+linker_flags="-w -buildid= -X github.com/abenzerps/w8ro/internal/version.buildVersion=$product_version -X github.com/abenzerps/w8ro/internal/version.buildRevision=$source_commit"
+if [ "$test_channel_origin_set" = true ]; then
+    set -- "$@" -tags channeltest
+    linker_flags="$linker_flags -X github.com/abenzerps/w8ro/internal/update.TestOrigin=$test_channel_origin -X github.com/abenzerps/w8ro/internal/update.TestCA=$test_channel_ca"
+fi
+set -- "$@" \
+	-ldflags "$linker_flags" \
+	-o "$build_output_path" \
+	./cmd/w8ro
+
+umask 022
+cd "$repository_root"
+set -- env -i \
+	CGO_ENABLED=0 \
+	GIT_CONFIG_GLOBAL=/dev/null \
+	GIT_CONFIG_NOSYSTEM=1 \
+	GIT_NO_LAZY_FETCH=1 \
+	GIT_TERMINAL_PROMPT=0 \
+	GOCACHE="$gocache" \
+	GOCACHEPROG= \
+	GODEBUG= \
+	GO111MODULE=on \
+	GOENV=off \
+	GOEXPERIMENT= \
+	GOFLAGS= \
+	GOFIPS140=off \
+	GOINSECURE= \
+	GOMODCACHE="$module_cache" \
+	GONOPROXY= \
+	GONOSUMDB= \
+	GOPATH="$build_gopath" \
+	GOPRIVATE= \
+	GOPROXY=off \
+	GOROOT= \
+	GOSUMDB=off \
+	GOTELEMETRY=off \
+	GOTOOLCHAIN=local \
+	GOTMPDIR="$gotmpdir" \
+	GOVCS='*:off' \
+	GOWORK=off \
+	GOOS="$target_goos" \
+	GOARCH="$target_goarch" \
+	GOARM64="$target_goarm64" \
+	GO_EXTLINK_ENABLED=0 \
+	HOME="$build_home" \
+	LANG=C \
+	LC_ALL=C \
+	PATH=/usr/bin:/bin \
+	SOURCE_DATE_EPOCH="$source_date_epoch" \
+	TMPDIR="$gotmpdir" \
+	TZ=UTC \
+	"$pinned_go" "$@"
+
+if [ "$target_goos" != darwin ]; then
+	exec "$@"
+fi
+"$@" || fail "darwin_build_failed"
+signing_environment "$darwin_codesign" --force --sign - --identifier w8ro --timestamp=none "$build_output_path" ||
+	fail "darwin_signing_failed"
+signing_environment "$darwin_codesign" --verify --strict "$build_output_path" || fail "darwin_signature_invalid"
+/bin/cp "$build_output_path" "$output_path" || fail "darwin_output_failed"

@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\n  \"schema_version\": 1,\n  \"revision\": 1,\n  \"accounts\": [],\n  \"platform_credentials\": []\n}\n")

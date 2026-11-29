@@ -1,0 +1,25 @@
+{
+  "messages": [
+    {
+      "content": "SENTINEL_USER_CONTENT",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{}",
+            "name": "lookup"
+          },
+          "id": "call_sentinel_index",
+          "index": 0,
+          "type": "function"
+        }
+      ]
+    }
+  ],
+  "model": "SENTINEL_HOST_MODEL",
+  "stream": false
+}

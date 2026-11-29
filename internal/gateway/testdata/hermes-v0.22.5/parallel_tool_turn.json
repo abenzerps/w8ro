@@ -1,0 +1,65 @@
+{
+  "messages": [
+    {
+      "content": "SENTINEL_PARALLEL_QUESTION",
+      "role": "user"
+    },
+    {
+      "content": null,
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "function": {
+            "arguments": "{\"city\":\"Istanbul\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_a",
+          "type": "function"
+        },
+        {
+          "function": {
+            "arguments": "{\"city\":\"Ankara\"}",
+            "name": "lookup_weather"
+          },
+          "id": "call_sentinel_b",
+          "type": "function"
+        }
+      ]
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_A",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_a"
+    },
+    {
+      "content": "SENTINEL_TOOL_RESULT_B",
+      "role": "tool",
+      "tool_call_id": "call_sentinel_b"
+    },
+    {
+      "content": "SENTINEL_FOLLOW_UP_CONTENT",
+      "role": "user"
+    }
+  ],
+  "model": "SENTINEL_HOST_MODEL",
+  "stream": false,
+  "tools": [
+    {
+      "function": {
+        "name": "lookup_weather",
+        "parameters": {
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "city"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "messages": [
+    {
+      "content": "SENTINEL_USER_CONTENT",
+      "role": "user"
+    }
+  ],
+  "model": "SENTINEL_HOST_MODEL",
+  "prompt_cache_key": "SENTINEL_PROMPT_CACHE_KEY",
+  "stream": false
+}

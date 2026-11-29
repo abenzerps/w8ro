@@ -1,0 +1,30 @@
+{
+  "messages": [
+    {
+      "content": "SENTINEL_WEATHER_QUESTION",
+      "role": "user"
+    }
+  ],
+  "model": "SENTINEL_HOST_MODEL",
+  "stream": false,
+  "tool_choice": "required",
+  "tools": [
+    {
+      "function": {
+        "name": "lookup_weather",
+        "parameters": {
+          "properties": {
+            "city": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "city"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    }
+  ]
+}

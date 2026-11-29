@@ -1,0 +1,92 @@
+{
+  "configure_alerts": {
+    "properties": {
+      "channel": {
+        "type": "string"
+      },
+      "enabled": {
+        "type": "boolean"
+      },
+      "minimum": {
+        "type": "integer"
+      }
+    },
+    "type": "object"
+  },
+  "manage_records": {
+    "properties": {
+      "archived": {
+        "type": "boolean"
+      },
+      "batch": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "default": {
+        "type": "string"
+      },
+      "limit": {
+        "type": "integer"
+      },
+      "priority": {
+        "type": "integer"
+      },
+      "record_type": {
+        "type": "string"
+      },
+      "retry_count": {
+        "type": "integer"
+      },
+      "tags": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "type": "object"
+  },
+  "search_items": {
+    "properties": {
+      "categories": {
+        "items": {
+          "enum": [
+            "a",
+            "b",
+            "c"
+          ],
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "query": {
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "sync_settings": {
+    "properties": {
+      "mode": {
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "update_profile": {
+    "properties": {
+      "nickname": {
+        "type": "string"
+      },
+      "rank": {
+        "type": "integer"
+      },
+      "visible": {
+        "type": "boolean"
+      }
+    },
+    "type": "object"
+  }
+}

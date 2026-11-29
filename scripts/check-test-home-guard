@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Separate from evidence/E2E tests that install their own Seatbelt sandbox:
+# macOS rejects nested sandbox_apply. The plain heavy surface contains the
+# real-HOME isolation regressions and no such nested sandbox tests.
+set -euo pipefail
+
+packages=(
+  ./cmd/w8ro
+  ./internal/catalog
+  ./internal/lifecycle
+  ./internal/platforms
+  ./internal/platforms/hermes
+  ./internal/platforms/openclaw
+  ./internal/platforms/opencode
+  ./internal/providers/googlegemini
+  ./internal/quota
+  ./internal/state
+  ./internal/testhome
+  ./internal/update
+  ./scripts/clientpresentation
+  ./scripts/internal/releasetrust
+  ./scripts/localrehearsal
+)
+
+if [ "${1:-}" = "--print-packages" ]; then
+  if [ "$#" -ne 1 ]; then
+    echo 'usage: scripts/check-test-home-guard [--print-packages]' >&2
+    exit 2
+  fi
+  printf '%s\n' "${packages[@]}"
+  exit 0
+fi
+
+if [ "$#" -ne 0 ]; then
+  echo 'usage: scripts/check-test-home-guard [--print-packages]' >&2
+  exit 2
+fi
+
+if [ "$(uname -s)" != Darwin ]; then
+  echo 'test_home_guard: kernel proof requires macOS' >&2
+  exit 1
+fi
+
+cd "$(dirname "$0")/.."
+exec env W8RO_TEST_HOME_KERNEL=1 "${GO:-go}" test -count=1 -timeout 30m -tags heavy "${packages[@]}"

@@ -1,0 +1,59 @@
+mode: dark
+[1mw8ro[m v1.4.2 · uninstall
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Removed the background service
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Removed the background service
+  ✗ Could not prove the gateway has stopped. Stop it, then…
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Removed the background service
+  ✗ Could not prove the gateway has stopped. Stop it, then
+    retry. (uninstall_blocked)
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+  [38;2;27;113;76m✓[m Removed the background service
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+  [38;2;27;113;76m✓[m Removed the background service
+  [38;2;151;38;34m✗[m Could not prove the gateway has stopped. Stop it, then…
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+  [38;2;27;113;76m✓[m Removed the background service
+  [38;2;151;38;34m✗[m Could not prove the gateway has stopped. Stop it, then
+    retry. (uninstall_blocked)
+mode: nocolor
+w8ro v1.4.2 · uninstall
+---
+w8ro v1.4.2 · uninstall
+  ✓ Removed the background service
+---
+w8ro v1.4.2 · uninstall
+  ✓ Removed the background service
+  ✗ Could not prove the gateway has stopped. Stop it, then…
+---
+w8ro v1.4.2 · uninstall
+  ✓ Removed the background service
+  ✗ Could not prove the gateway has stopped. Stop it, then
+    retry. (uninstall_blocked)
+mode: ascii
+[1mw8ro[m v1.4.2 - uninstall
+---
+[1mw8ro[m v1.4.2 - uninstall
+  [ok] Removed the background service
+---
+[1mw8ro[m v1.4.2 - uninstall
+  [ok] Removed the background service
+  [x] Could not prove the gateway has stopped. Stop it, ...
+---
+[1mw8ro[m v1.4.2 - uninstall
+  [ok] Removed the background service
+  [x] Could not prove the gateway has stopped. Stop it,
+      then retry. (uninstall_blocked)
+mode: plain
+w8ro uninstall: Removed the background service
+w8ro uninstall: error: Could not prove the gateway has stopped. Stop it, then retry. (uninstall_blocked)

@@ -1,0 +1,11 @@
+{
+  "messages": [
+    {
+      "content": "SENTINEL_USER_CONTENT",
+      "role": "user"
+    }
+  ],
+  "model": "SENTINEL_HOST_MODEL",
+  "parallel_tool_calls": true,
+  "stream": false
+}

@@ -1,0 +1,38 @@
+mode: dark
+[1mw8ro[m v1.4.2 · rollback
+---
+[1mw8ro[m v1.4.2 · rollback
+  ✗ The previous version predates self-update; reinstall it to go back.…
+---
+[1mw8ro[m v1.4.2 · rollback
+  ✗ The previous version predates self-update; reinstall it to go back.
+    (rollback_legacy)
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · rollback[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · rollback[m
+  [38;2;151;38;34m✗[m The previous version predates self-update; reinstall it to go back.…
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · rollback[m
+  [38;2;151;38;34m✗[m The previous version predates self-update; reinstall it to go back.
+    (rollback_legacy)
+mode: nocolor
+w8ro v1.4.2 · rollback
+---
+w8ro v1.4.2 · rollback
+  ✗ The previous version predates self-update; reinstall it to go back.…
+---
+w8ro v1.4.2 · rollback
+  ✗ The previous version predates self-update; reinstall it to go back.
+    (rollback_legacy)
+mode: ascii
+[1mw8ro[m v1.4.2 - rollback
+---
+[1mw8ro[m v1.4.2 - rollback
+  [x] The previous version predates self-update; reinstall it to go b...
+---
+[1mw8ro[m v1.4.2 - rollback
+  [x] The previous version predates self-update; reinstall it to go
+      back. (rollback_legacy)
+mode: plain
+w8ro rollback: error: The previous version predates self-update; reinstall it to go back. (rollback_legacy)

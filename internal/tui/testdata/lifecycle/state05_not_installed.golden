@@ -1,0 +1,67 @@
+mode: dark
+[1mw8ro[m v1.4.2 · update
+---
+[1mw8ro[m v1.4.2 · update
+  ✗ w8ro is not installed in ~/.local/bin. Run 'w8ro install'. (not_ins…
+---
+[1mw8ro[m v1.4.2 · update
+  ✗ w8ro is not installed in ~/.local/bin. Run 'w8ro install'. (not_ins…
+
+  Next: run 'w8ro install' to install this binary.
+---
+[1mw8ro[m v1.4.2 · update
+  ✗ w8ro is not installed in ~/.local/bin. Run 'w8ro install'.
+    (not_installed)
+
+  Next: run 'w8ro install' to install this binary.
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+  [38;2;151;38;34m✗[m w8ro is not installed in ~/.local/bin. Run 'w8ro install'. (not_ins…
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+  [38;2;151;38;34m✗[m w8ro is not installed in ~/.local/bin. Run 'w8ro install'. (not_ins…
+
+  [38;2;92;100;112mNext:[m run 'w8ro install' to install this binary.
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+  [38;2;151;38;34m✗[m w8ro is not installed in ~/.local/bin. Run 'w8ro install'.
+    (not_installed)
+
+  [38;2;92;100;112mNext:[m run 'w8ro install' to install this binary.
+mode: nocolor
+w8ro v1.4.2 · update
+---
+w8ro v1.4.2 · update
+  ✗ w8ro is not installed in ~/.local/bin. Run 'w8ro install'. (not_ins…
+---
+w8ro v1.4.2 · update
+  ✗ w8ro is not installed in ~/.local/bin. Run 'w8ro install'. (not_ins…
+
+  Next: run 'w8ro install' to install this binary.
+---
+w8ro v1.4.2 · update
+  ✗ w8ro is not installed in ~/.local/bin. Run 'w8ro install'.
+    (not_installed)
+
+  Next: run 'w8ro install' to install this binary.
+mode: ascii
+[1mw8ro[m v1.4.2 - update
+---
+[1mw8ro[m v1.4.2 - update
+  [x] w8ro is not installed in ~/.local/bin. Run 'w8ro install'. (not...
+---
+[1mw8ro[m v1.4.2 - update
+  [x] w8ro is not installed in ~/.local/bin. Run 'w8ro install'. (not...
+
+  Next: run 'w8ro install' to install this binary.
+---
+[1mw8ro[m v1.4.2 - update
+  [x] w8ro is not installed in ~/.local/bin. Run 'w8ro install'.
+      (not_installed)
+
+  Next: run 'w8ro install' to install this binary.
+mode: plain
+w8ro update: error: w8ro is not installed in ~/.local/bin. Run 'w8ro install'. (not_installed)
+w8ro update: next: run 'w8ro install' to install this binary.

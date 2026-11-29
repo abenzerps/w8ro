@@ -1,0 +1,47 @@
+version: "2"
+run:
+  tests: true
+  modules-download-mode: readonly
+linters:
+  default: none
+  enable: [staticcheck, errcheck, errorlint, bodyclose, unused, ineffassign, nilerr, gosec, nolintlint]
+  settings:
+    staticcheck:
+      checks: ["SA*"]
+    errcheck:
+      exclude-functions:
+        - fmt.Fprintf
+        - fmt.Fprintln
+        - fmt.Fprint
+    errorlint:
+      errorf: false
+    gosec:
+      includes: [G101,G102,G107,G110,G112,G114,G115,G204,G301,G302,G303,G304,G305,G306,G401,G402,G404,G501,G505]
+    nolintlint:
+      require-specific: true
+      require-explanation: true
+  exclusions:
+    rules:
+      # Production code is analyzed for these resource/security checks; test harnesses are exempt.
+      - path: _test\.go
+        linters: [errcheck, errorlint, bodyclose, nilerr, gosec]
+      # Paths are admitted by the owning filesystem boundary; restrict G304 to the audited variable-path boundary files.
+      - path: ^(cmd/w8binder/(artifact|binder)|internal/(platforms/(hermes/inspect|openclaw/(apply|port)|opencode/filesystem)|taskboundary/taskboundary|testhome/home)|scripts/(clientpresentation/main|localrehearsal/channel|productrelease/build(_inventory)?|releasebaseline/main))\.go$
+        linters: [gosec]
+        text: "G304:"
+      # Subprocess argv and lifecycle are controlled by each explicit adapter/harness; restrict G204 to the audited launcher files.
+      - path: ^(cmd/(w8binder/binder|w8ro/tui_browser_(darwin|linux))|internal/(lifecycle/process_unix|localfs/aclprobe/identity_darwin|platforms/openclaw/apply|runtime/command(_linux)?|testhome/home(_darwin)?)|scripts/(platformschemas/main|productrelease/build|releasebaseline/main))\.go$
+        linters: [gosec]
+        text: "G204:"
+      # OS UID/GID/mode and syscall representations cross signed Go/native boundaries.
+      # Restrict this exception to the filesystem/ACL and process OS boundary packages/files.
+      - path: ^internal/(localfs/|runtime/|taskboundary/|testhome/|platforms/(hermes/atomic\.go$|openclaw/(runtime_acl_darwin|runtime_binding)\.go$|opencode/filesystem\.go$))
+        linters: [gosec]
+        text: "G115:"
+      # Nil-context tests deliberately exercise defensive API rejection paths.
+      - path: _test\.go
+        linters: [staticcheck]
+        text: "SA1012:"
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

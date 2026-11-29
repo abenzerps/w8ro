@@ -1,0 +1,47 @@
+mode: dark
+[1mw8ro[m v1.4.2 · update check
+---
+[1mw8ro[m v1.4.2 · update check
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 · update check
+  ✓ Up to date (latest: v1.4.2)
+
+  Next: nothing to do.
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update check[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update check[m
+
+  [38;2;92;100;112mNext:[m nothing to do.
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update check[m
+  [38;2;27;113;76m✓[m Up to date (latest: v1.4.2)
+
+  [38;2;92;100;112mNext:[m nothing to do.
+mode: nocolor
+w8ro v1.4.2 · update check
+---
+w8ro v1.4.2 · update check
+
+  Next: nothing to do.
+---
+w8ro v1.4.2 · update check
+  ✓ Up to date (latest: v1.4.2)
+
+  Next: nothing to do.
+mode: ascii
+[1mw8ro[m v1.4.2 - update check
+---
+[1mw8ro[m v1.4.2 - update check
+
+  Next: nothing to do.
+---
+[1mw8ro[m v1.4.2 - update check
+  [ok] Up to date (latest: v1.4.2)
+
+  Next: nothing to do.
+mode: plain
+w8ro update check: Up to date (latest: v1.4.2)
+w8ro update check: next: nothing to do.

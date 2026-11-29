@@ -1,0 +1,12 @@
+{
+  "frequency_penalty": 0,
+  "messages": [
+    {
+      "content": "SENTINEL_USER_CONTENT",
+      "role": "user"
+    }
+  ],
+  "model": "SENTINEL_HOST_MODEL",
+  "presence_penalty": 0,
+  "stream": false
+}

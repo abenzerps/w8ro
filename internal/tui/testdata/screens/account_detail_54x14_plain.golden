@@ -1,0 +1,14 @@
+ w8ro.com test-version
+ API http://127.0.0.1:8765/v1
+ Service ● Running
+ Routing Automatic · 2 accounts available
+ [↓ 1/15] Account
+ Label: alpha@example.invalid
+ Provider: Google Gemini
+ ● Status: Enabled
+ ● Sign-in: Ready
+ ● Setup: Ready
+ Actions
+ Disable
+ Prefer
+Enter Select  r Reload                ? Help  Esc Back

@@ -1,0 +1,434 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  GOTELEMETRY: off
+
+jobs:
+  linux:
+    name: Linux (lint, vet, test, build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Prepare and verify Linux environment
+        run: |
+          test "$(uname -s)" = Linux
+          test "$(uname -m)" = x86_64
+          . /etc/os-release
+          test "$ID" = ubuntu
+          test "$VERSION_ID" = 24.04
+          command -v setfacl >/dev/null
+          command -v getfacl >/dev/null
+          echo "umask $(umask)"
+          test "$(umask)" = 0022
+          # GitHub-hosted ubuntu-24.04 images ship a default ACL on /home.
+          # Lifecycle admission intentionally rejects ACLs on installation ancestors.
+          echo "=== /home before ==="
+          ls -ld -- /home
+          home_acl_before=$(getfacl -p /home)
+          printf '%s\n' "$home_acl_before"
+          home_parent_mode=$(ls -ld -- /home | awk '{print $1}')
+          if [[ "$home_parent_mode" == *+ ]] || grep -qE '^(user:[^:]+:|group:[^:]+:|mask:|default:)' <<< "$home_acl_before"; then
+            sudo setfacl -b /home
+          fi
+          echo "=== /home after ==="
+          ls -ld -- /home
+          getfacl -p /home
+          for path in / /home "$HOME" /tmp /var/tmp "$RUNNER_TEMP" "$GITHUB_WORKSPACE"; do
+            mode=$(ls -ld -- "$path" | awk '{print $1}')
+            echo "$path $mode"
+            case "$mode" in
+            *+) echo "extended ACL present on $path" >&2; exit 1 ;;
+            esac
+            acl_out=$(getfacl -p "$path")
+            if grep -qE '^(user:[^:]+:|group:[^:]+:|mask:|default:)' <<< "$acl_out"; then
+              echo "extended or default ACL present on $path" >&2
+              exit 1
+            fi
+          done
+          check_ancestors() {
+            local dir="$1"
+            local mode acl_out
+            while :; do
+              mode=$(ls -ld -- "$dir" | awk '{print $1}')
+              echo "ancestor $dir $mode"
+              case "$mode" in
+              d*) ;;
+              *) echo "not a real directory: $dir ($mode)" >&2; exit 1 ;;
+              esac
+              case "$mode" in
+              *+) echo "extended ACL present on $dir" >&2; exit 1 ;;
+              esac
+              acl_out=$(getfacl -p "$dir")
+              if grep -qE '^(user:[^:]+:|group:[^:]+:|mask:|default:)' <<< "$acl_out"; then
+                echo "extended or default ACL present on $dir" >&2
+                exit 1
+              fi
+              case "$mode" in
+              ?????w*|????????w*) echo "group/other writable ancestor: $dir ($mode)" >&2; exit 1 ;;
+              esac
+              if [ "$dir" = "/" ]; then
+                break
+              fi
+              dir=$(dirname -- "$dir")
+            done
+          }
+          for root in "$GITHUB_WORKSPACE" "$HOME"; do
+            case "$root" in
+            /*) ;;
+            *) echo "non-absolute path: $root" >&2; exit 1 ;;
+            esac
+            logical="$root"
+            while [ "$logical" != "/" ] && [ "${logical%/}" != "$logical" ]; do
+              logical="${logical%/}"
+            done
+            case "/$logical/" in
+            */./*|*/../*) echo "unnormalized path: $root" >&2; exit 1 ;;
+            esac
+            check_ancestors "$logical"
+            physical=$(cd -P -- "$root" && pwd -P)
+            check_ancestors "$physical"
+          done
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Go
+        uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
+        with:
+          go-version-file: go.mod
+          check-latest: false
+          cache: false
+
+      - name: Verify toolchain and modules
+        run: |
+          go version
+          go env GOVERSION GOOS GOARCH GOTOOLCHAIN
+          expected_toolchain=$(awk '$1 == "toolchain" {print $2; count++} END {if (count != 1) exit 1}' go.mod)
+          test -n "$expected_toolchain"
+          test "$(go env GOVERSION)" = "$expected_toolchain"
+          test "$(go env GOTOOLCHAIN)" = "local"
+          go mod download
+          go mod verify
+
+      - name: Module tidiness and format
+        run: |
+          go mod tidy -diff
+          unformatted=$(gofmt -l .)
+          test -z "$unformatted"
+
+      - name: Compile all test surfaces
+        run: |
+          go test -mod=readonly -exec true -run '^$' -tags heavy,evidence,hermes_e2e,openclaw_e2e,opencode_e2e,channeltest ./...
+          go test -mod=readonly -exec true -run '^$' -tags heavy ./...
+          go test -mod=readonly -exec true -run '^$' -tags bootstraptest ./cmd/w8ro
+
+      - name: Install golangci-lint
+        run: |
+          lint_root=$(mktemp -d "$RUNNER_TEMP/golangci-lint.XXXXXX")
+          archive="$lint_root/golangci-lint.tar.gz"
+          curl --fail --location --silent --show-error --retry 3 \
+            --output "$archive" \
+            https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-linux-amd64.tar.gz
+          printf '%s  %s\n' 9b7fe6a6bf6334b98decf8d86b11415ea7889afdabdd1959fdce23af2a9ebcea "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$lint_root" --strip-components=1 \
+            golangci-lint-2.15.0-linux-amd64/golangci-lint
+          "$lint_root/golangci-lint" version
+          printf '%s\n' "$lint_root" >> "$GITHUB_PATH"
+
+      - name: Lint
+        run: |
+          golangci-lint run ./...
+          golangci-lint run --build-tags heavy,evidence,hermes_e2e,openclaw_e2e,opencode_e2e,channeltest ./...
+          golangci-lint run --build-tags heavy ./...
+          golangci-lint run --disable=unused --build-tags bootstraptest ./cmd/w8ro
+
+      - name: Vet
+        run: |
+          go vet ./...
+          go vet -tags heavy,evidence,hermes_e2e,openclaw_e2e,opencode_e2e,channeltest ./...
+          go vet -tags heavy ./...
+          go vet -tags bootstraptest ./cmd/w8ro
+
+      - name: Test (plain)
+        run: go test -mod=readonly -count=1 -timeout 20m ./...
+
+      - name: Build
+        run: go build -mod=readonly -trimpath -o "$RUNNER_TEMP/w8ro" ./cmd/w8ro
+
+  linux-race:
+    name: Linux (race)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Prepare Linux environment
+        run: |
+          test "$(uname -s)" = Linux
+          test "$(uname -m)" = x86_64
+          . /etc/os-release
+          test "$ID" = ubuntu
+          test "$VERSION_ID" = 24.04
+          command -v setfacl >/dev/null
+          command -v getfacl >/dev/null
+          echo "umask $(umask)"
+          test "$(umask)" = 0022
+          home_parent_mode=$(ls -ld -- /home | awk '{print $1}')
+          home_acl_before=$(getfacl -p /home)
+          if [[ "$home_parent_mode" == *+ ]] || grep -qE '^(user:[^:]+:|group:[^:]+:|mask:|default:)' <<< "$home_acl_before"; then
+            sudo setfacl -b /home
+          fi
+          home_after_mode=$(ls -ld -- /home | awk '{print $1}')
+          case "$home_after_mode" in
+          *+) echo "extended ACL still present on /home" >&2; exit 1 ;;
+          esac
+          home_acl_after=$(getfacl -p /home)
+          if grep -qE '^(user:[^:]+:|group:[^:]+:|mask:|default:)' <<< "$home_acl_after"; then
+            echo "extended or default ACL still present on /home" >&2
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Go
+        uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
+        with:
+          go-version-file: go.mod
+          check-latest: false
+          cache: false
+
+      - name: Verify toolchain and modules
+        run: |
+          go version
+          go env GOVERSION GOOS GOARCH GOTOOLCHAIN
+          expected_toolchain=$(awk '$1 == "toolchain" {print $2; count++} END {if (count != 1) exit 1}' go.mod)
+          test -n "$expected_toolchain"
+          test "$(go env GOVERSION)" = "$expected_toolchain"
+          test "$(go env GOTOOLCHAIN)" = "local"
+          go mod download
+          go mod verify
+
+      - name: Test (race)
+        run: go test -mod=readonly -count=1 -race -timeout 20m ./...
+
+  macos:
+    name: macOS (lint, vet, plain, evidence, build)
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Verify macOS environment
+        run: |
+          test "$(uname -s)" = Darwin
+          test "$(uname -m)" = arm64
+          sw_vers
+          echo "umask $(umask)"
+          test "$(umask)" = 0022
+          test -x /usr/bin/sandbox-exec
+          ls -ld -- "$HOME"
+          if [ -e "$HOME/Library/LaunchAgents" ] || [ -L "$HOME/Library/LaunchAgents" ]; then
+            ls -ld -- "$HOME/Library/LaunchAgents"
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Go
+        uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
+        with:
+          go-version-file: go.mod
+          check-latest: false
+          cache: false
+
+      - name: Verify toolchain and modules
+        run: |
+          go version
+          go env GOVERSION GOOS GOARCH GOTOOLCHAIN
+          expected_toolchain=$(awk '$1 == "toolchain" {print $2; count++} END {if (count != 1) exit 1}' go.mod)
+          test -n "$expected_toolchain"
+          test "$(go env GOVERSION)" = "$expected_toolchain"
+          test "$(go env GOTOOLCHAIN)" = "local"
+          go mod download
+          go mod verify
+
+      - name: Compile all test surfaces
+        run: |
+          go test -mod=readonly -exec true -run '^$' -tags heavy,evidence,hermes_e2e,openclaw_e2e,opencode_e2e,channeltest ./...
+          go test -mod=readonly -exec true -run '^$' -tags heavy ./...
+          go test -mod=readonly -exec true -run '^$' -tags bootstraptest ./cmd/w8ro
+
+      - name: Install golangci-lint
+        run: |
+          lint_root=$(mktemp -d "$RUNNER_TEMP/golangci-lint.XXXXXX")
+          archive="$lint_root/golangci-lint.tar.gz"
+          curl --fail --location --silent --show-error --retry 3 \
+            --output "$archive" \
+            https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-darwin-arm64.tar.gz
+          printf '%s  %s\n' d1e409481a8ca846c4bc97e781eb5cb1bd5c23353a0b3977a1cbda1b1b6447d5 "$archive" | shasum -a 256 --check
+          tar -xzf "$archive" -C "$lint_root" --strip-components=1 \
+            golangci-lint-2.15.0-darwin-arm64/golangci-lint
+          "$lint_root/golangci-lint" version
+          printf '%s\n' "$lint_root" >> "$GITHUB_PATH"
+
+      - name: Lint
+        run: |
+          golangci-lint run ./...
+          golangci-lint run --build-tags heavy,evidence,hermes_e2e,openclaw_e2e,opencode_e2e,channeltest ./...
+          golangci-lint run --build-tags heavy ./...
+          golangci-lint run --disable=unused --build-tags bootstraptest ./cmd/w8ro
+
+      - name: Vet
+        run: |
+          go vet ./...
+          go vet -tags heavy,evidence,hermes_e2e,openclaw_e2e,opencode_e2e,channeltest ./...
+          go vet -tags heavy ./...
+          go vet -tags bootstraptest ./cmd/w8ro
+
+      - name: Test (plain)
+        run: go test -mod=readonly -count=1 -timeout 20m ./...
+
+      - name: Test (evidence surface)
+        run: go test -mod=readonly -count=1 -timeout 15m -tags evidence ./internal/localfs/aclprobe ./internal/localfs ./cmd/w8ro
+
+      - name: Test HOME kernel guard smoke
+        run: W8RO_TEST_HOME_KERNEL=1 go test -mod=readonly -count=1 -timeout 5m ./internal/testhome
+
+      - name: Build
+        run: go build -mod=readonly -trimpath -o "$RUNNER_TEMP/w8ro" ./cmd/w8ro
+
+  linux-heavy:
+    name: Linux (heavy)
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    env:
+      W8RO_SCRIPTS_HEAVY_SLOTS: "2"
+      W8RO_BINDER_HEAVY_SLOTS: "1"
+      W8RO_VERSION_HEAVY_SLOTS: "1"
+    timeout-minutes: 35
+    steps:
+      - name: Prepare Linux environment
+        run: |
+          test "$(uname -s)" = Linux
+          test "$(uname -m)" = x86_64
+          . /etc/os-release
+          test "$ID" = ubuntu
+          test "$VERSION_ID" = 24.04
+          command -v setfacl >/dev/null
+          command -v getfacl >/dev/null
+          echo "umask $(umask)"
+          test "$(umask)" = 0022
+          home_parent_mode=$(ls -ld -- /home | awk '{print $1}')
+          home_acl_before=$(getfacl -p /home)
+          if [[ "$home_parent_mode" == *+ ]] || grep -qE '^(user:[^:]+:|group:[^:]+:|mask:|default:)' <<< "$home_acl_before"; then
+            sudo setfacl -b /home
+          fi
+          home_after_mode=$(ls -ld -- /home | awk '{print $1}')
+          case "$home_after_mode" in
+          *+) echo "extended ACL still present on /home" >&2; exit 1 ;;
+          esac
+          home_acl_after=$(getfacl -p /home)
+          if grep -qE '^(user:[^:]+:|group:[^:]+:|mask:|default:)' <<< "$home_acl_after"; then
+            echo "extended or default ACL still present on /home" >&2
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Go
+        uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
+        with:
+          go-version-file: go.mod
+          check-latest: false
+          cache: false
+
+      - name: Verify toolchain and modules
+        run: |
+          go version
+          go env GOVERSION GOOS GOARCH GOTOOLCHAIN
+          expected_toolchain=$(awk '$1 == "toolchain" {print $2; count++} END {if (count != 1) exit 1}' go.mod)
+          test -n "$expected_toolchain"
+          test "$(go env GOVERSION)" = "$expected_toolchain"
+          test "$(go env GOTOOLCHAIN)" = "local"
+          go mod download
+          go mod verify
+
+      - name: Test (heavy)
+        run: go test -mod=readonly -count=1 -timeout 30m -tags heavy ./...
+
+  macos-heavy:
+    name: macOS (heavy and kernel HOME guard)
+    if: github.event_name != 'pull_request'
+    runs-on: macos-15
+    env:
+      W8RO_SCRIPTS_HEAVY_SLOTS: "2"
+      W8RO_BINDER_HEAVY_SLOTS: "2"
+      W8RO_VERSION_HEAVY_SLOTS: "2"
+    timeout-minutes: 35
+    steps:
+      - name: Verify macOS environment
+        run: |
+          test "$(uname -s)" = Darwin
+          test "$(uname -m)" = arm64
+          sw_vers
+          echo "umask $(umask)"
+          test "$(umask)" = 0022
+          test -x /usr/bin/sandbox-exec
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Go
+        uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
+        with:
+          go-version-file: go.mod
+          check-latest: false
+          cache: false
+
+      - name: Verify toolchain and modules
+        run: |
+          go version
+          go env GOVERSION GOOS GOARCH GOTOOLCHAIN
+          expected_toolchain=$(awk '$1 == "toolchain" {print $2; count++} END {if (count != 1) exit 1}' go.mod)
+          test -n "$expected_toolchain"
+          test "$(go env GOVERSION)" = "$expected_toolchain"
+          test "$(go env GOTOOLCHAIN)" = "local"
+          go mod download
+          go mod verify
+
+      - name: Test (heavy)
+        run: go test -mod=readonly -count=1 -timeout 30m -tags heavy ./...
+
+      - name: Test real HOME kernel isolation
+        run: bash scripts/check-test-home-guard

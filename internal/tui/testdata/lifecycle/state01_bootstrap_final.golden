@@ -1,0 +1,91 @@
+mode: dark
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+---
+  ✓ Installed binary to ~/.local/bin/w8ro
+
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+---
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ✓ Updated PATH in ~/.zshrc
+
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+---
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ✓ Updated PATH in ~/.zshrc
+  ✓ Started background service (http://127.0.0.1:8765)
+
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+mode: light
+  [38;2;92;100;112mNext:[m run 'source ~/.zshrc' then 'w8ro'.
+---
+  [38;2;27;113;76m✓[m Installed binary to ~/.local/bin/w8ro
+
+  [38;2;92;100;112mNext:[m run 'source ~/.zshrc' then 'w8ro'.
+---
+  [38;2;27;113;76m✓[m Installed binary to ~/.local/bin/w8ro
+  [38;2;27;113;76m✓[m Updated PATH in ~/.zshrc
+
+  [38;2;92;100;112mNext:[m run 'source ~/.zshrc' then 'w8ro'.
+---
+  [38;2;27;113;76m✓[m Installed binary to ~/.local/bin/w8ro
+  [38;2;27;113;76m✓[m Updated PATH in ~/.zshrc
+  [38;2;27;113;76m✓[m Started background service (http://127.0.0.1:8765)
+
+  [38;2;92;100;112mNext:[m run 'source ~/.zshrc' then 'w8ro'.
+mode: nocolor
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+---
+  ✓ Installed binary to ~/.local/bin/w8ro
+
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+---
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ✓ Updated PATH in ~/.zshrc
+
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+---
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ✓ Updated PATH in ~/.zshrc
+  ✓ Started background service (http://127.0.0.1:8765)
+
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+mode: ascii
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+---
+  [ok] Installed binary to ~/.local/bin/w8ro
+
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+---
+  [ok] Installed binary to ~/.local/bin/w8ro
+  [ok] Updated PATH in ~/.zshrc
+
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+---
+  [ok] Installed binary to ~/.local/bin/w8ro
+  [ok] Updated PATH in ~/.zshrc
+  [ok] Started background service (http://127.0.0.1:8765)
+
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+mode: ansi256
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+---
+  ✓ Installed binary to ~/.local/bin/w8ro
+
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+---
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ✓ Updated PATH in ~/.zshrc
+
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+---
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ✓ Updated PATH in ~/.zshrc
+  ✓ Started background service (http://127.0.0.1:8765)
+
+  Next: run 'source ~/.zshrc' then 'w8ro'.
+mode: plain
+w8ro install: downloaded v1.4.2 (darwin/arm64) - SHA-256 verified
+w8ro install: Installed binary to ~/.local/bin/w8ro
+w8ro install: Updated PATH in ~/.zshrc
+w8ro install: Started background service (http://127.0.0.1:8765)
+w8ro install: next: run 'source ~/.zshrc' then 'w8ro'.

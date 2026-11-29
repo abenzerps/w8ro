@@ -1,0 +1,68 @@
+{
+  "contents": [
+    {
+      "parts": [
+        {
+          "text": "What's 2+2?"
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "functionCall": {
+            "args": {
+              "expression": "2+2"
+            },
+            "name": "calculator"
+          }
+        }
+      ],
+      "role": "model"
+    },
+    {
+      "parts": [
+        {
+          "functionResponse": {
+            "name": "calculator",
+            "response": {
+              "content": "4"
+            }
+          }
+        }
+      ],
+      "role": "user"
+    },
+    {
+      "parts": [
+        {
+          "text": "The answer is 4."
+        }
+      ],
+      "role": "model"
+    }
+  ],
+  "generationConfig": {},
+  "tools": [
+    {
+      "functionDeclarations": [
+        {
+          "description": "Evaluate a simple arithmetic expression.",
+          "name": "calculator",
+          "parameters": {
+            "properties": {
+              "expression": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "expression"
+            ],
+            "type": "object"
+          }
+        }
+      ]
+    }
+  ]
+}

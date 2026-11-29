@@ -1,0 +1,19 @@
+{
+  "messages": [
+    {
+      "content": "SENTINEL_USER_CONTENT",
+      "role": "user"
+    },
+    {
+      "content": "SENTINEL_ASSISTANT_CONTENT",
+      "reasoning_content": "SENTINEL_REASONING_CONTENT",
+      "role": "assistant"
+    },
+    {
+      "content": "SENTINEL_FOLLOW_UP_CONTENT",
+      "role": "user"
+    }
+  ],
+  "model": "SENTINEL_HOST_MODEL",
+  "stream": false
+}

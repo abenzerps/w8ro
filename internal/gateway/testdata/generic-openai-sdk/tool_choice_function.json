@@ -1,0 +1,16 @@
+{
+  "messages": [
+    {
+      "content": "SENTINEL_USER_CONTENT",
+      "role": "user"
+    }
+  ],
+  "model": "SENTINEL_HOST_MODEL",
+  "stream": false,
+  "tool_choice": {
+    "function": {
+      "name": "lookup"
+    },
+    "type": "function"
+  }
+}

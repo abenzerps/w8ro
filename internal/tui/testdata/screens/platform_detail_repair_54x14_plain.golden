@@ -1,0 +1,14 @@
+ w8ro.com test-version
+ API http://127.0.0.1:8765/v1
+ Service ● Running
+ Routing Automatic · 2 accounts available
+ [↓ 1/12] Sentinel Platform with a long display name
+ ● Status: Needs repair
+ ● Model list: Needs repair
+ ● Reason: The platform command is unavailable. (ope…
+ ● The w8ro key is missing from this config. Repair …
+ ● Run: w8ro platform repair test-platform
+ Actions
+ Repair
+ Remove
+Enter Select                          ? Help  Esc Back

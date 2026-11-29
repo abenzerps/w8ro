@@ -1,0 +1,17 @@
+name: Feature request
+description: Request a provider, tool, platform, or feature
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: What would you like to request?
+      description: Name the provider, tool, platform, or feature you are asking for.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it needed?
+      description: Describe the workflow or problem this would help with.
+    validations:
+      required: true

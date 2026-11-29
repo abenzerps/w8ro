@@ -1,0 +1,38 @@
+mode: dark
+[1mw8ro[m v1.4.2 · update
+---
+[1mw8ro[m v1.4.2 · update
+  ✗ The update information is out of date. Retry later. (channel_expire…
+---
+[1mw8ro[m v1.4.2 · update
+  ✗ The update information is out of date. Retry later.
+    (channel_expired)
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+  [38;2;151;38;34m✗[m The update information is out of date. Retry later. (channel_expire…
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+  [38;2;151;38;34m✗[m The update information is out of date. Retry later.
+    (channel_expired)
+mode: nocolor
+w8ro v1.4.2 · update
+---
+w8ro v1.4.2 · update
+  ✗ The update information is out of date. Retry later. (channel_expire…
+---
+w8ro v1.4.2 · update
+  ✗ The update information is out of date. Retry later.
+    (channel_expired)
+mode: ascii
+[1mw8ro[m v1.4.2 - update
+---
+[1mw8ro[m v1.4.2 - update
+  [x] The update information is out of date. Retry later. (channel_ex...
+---
+[1mw8ro[m v1.4.2 - update
+  [x] The update information is out of date. Retry later.
+      (channel_expired)
+mode: plain
+w8ro update: error: The update information is out of date. Retry later. (channel_expired)

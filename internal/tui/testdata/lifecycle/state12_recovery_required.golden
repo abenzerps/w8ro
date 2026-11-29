@@ -1,0 +1,18 @@
+mode: dark
+[1mw8ro[m v1.4.2 · update
+---
+[1mw8ro[m v1.4.2 · update
+  ✗ Interrupted update needs a reinstall. (recovery_required)
+---
+[1mw8ro[m v1.4.2 · update
+  ✗ Interrupted update needs a reinstall. (recovery_required)
+      Run: rm ~/.local/bin/.w8ro.txn ~/.local/bin/w8ro
+---
+[1mw8ro[m v1.4.2 · update
+  ✗ Interrupted update needs a reinstall. (recovery_required)
+      Run: rm ~/.local/bin/.w8ro.txn ~/.local/bin/w8ro
+      Then: curl -fsSL https://w8ro.com/install.sh | sh
+mode: plain
+w8ro update: error: Interrupted update needs a reinstall. (recovery_required)
+w8ro update: Run: rm ~/.local/bin/.w8ro.txn ~/.local/bin/w8ro
+w8ro update: Then: curl -fsSL https://w8ro.com/install.sh | sh

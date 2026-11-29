@@ -1,0 +1,38 @@
+mode: dark
+[1mw8ro[m v1.4.2 · rollback
+---
+[1mw8ro[m v1.4.2 · rollback
+  ✗ Nothing to roll back. Run 'w8ro update' to get a newer version. (no…
+---
+[1mw8ro[m v1.4.2 · rollback
+  ✗ Nothing to roll back. Run 'w8ro update' to get a newer version.
+    (nothing_to_rollback)
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · rollback[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · rollback[m
+  [38;2;151;38;34m✗[m Nothing to roll back. Run 'w8ro update' to get a newer version. (no…
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · rollback[m
+  [38;2;151;38;34m✗[m Nothing to roll back. Run 'w8ro update' to get a newer version.
+    (nothing_to_rollback)
+mode: nocolor
+w8ro v1.4.2 · rollback
+---
+w8ro v1.4.2 · rollback
+  ✗ Nothing to roll back. Run 'w8ro update' to get a newer version. (no…
+---
+w8ro v1.4.2 · rollback
+  ✗ Nothing to roll back. Run 'w8ro update' to get a newer version.
+    (nothing_to_rollback)
+mode: ascii
+[1mw8ro[m v1.4.2 - rollback
+---
+[1mw8ro[m v1.4.2 - rollback
+  [x] Nothing to roll back. Run 'w8ro update' to get a newer version....
+---
+[1mw8ro[m v1.4.2 - rollback
+  [x] Nothing to roll back. Run 'w8ro update' to get a newer version.
+      (nothing_to_rollback)
+mode: plain
+w8ro rollback: error: Nothing to roll back. Run 'w8ro update' to get a newer version. (nothing_to_rollback)

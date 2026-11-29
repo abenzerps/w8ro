@@ -1,0 +1,103 @@
+mode: dark
+[1mw8ro[m v1.4.2 · uninstall
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+  ✓ Will remove the background service, PATH entries, and ~/.local/bin/…
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+  ✓ Will remove the background service, PATH entries, and ~/.local/bin/…
+  ✓ Accounts and settings in ~/.w8ro will be kept.
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+  ✓ Will remove the background service, PATH entries, and ~/.local/bin/…
+  ✓ Accounts and settings in ~/.w8ro will be kept.
+  ✓ Disconnected Hermes
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+  ✓ Will remove the background service, PATH entries, and ~/.local/bin/…
+  ✓ Accounts and settings in ~/.w8ro will be kept.
+  ✓ Disconnected Hermes
+  ✓ Disconnected OpenCode
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+  ✓ Will remove the background service, PATH entries, and ~/.local/bin/…
+  ✓ Accounts and settings in ~/.w8ro will be kept.
+  ✓ Disconnected Hermes
+  ✓ Disconnected OpenCode
+  ✓ Removed the background service
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+  ✓ Will remove the background service, PATH entries, and ~/.local/bin/…
+  ✓ Accounts and settings in ~/.w8ro will be kept.
+  ✓ Disconnected Hermes
+  ✓ Disconnected OpenCode
+  ✓ Removed the background service
+  ✓ Removed PATH from ~/.zshrc
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+  ✓ Will remove the background service, PATH entries, and ~/.local/bin/…
+  ✓ Accounts and settings in ~/.w8ro will be kept.
+  ✓ Disconnected Hermes
+  ✓ Disconnected OpenCode
+  ✓ Removed the background service
+  ✓ Removed PATH from ~/.zshrc
+  ✓ Removed ~/.local/bin/w8ro
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+  ✓ Will remove the background service, PATH entries, and ~/.local/bin/…
+  ✓ Accounts and settings in ~/.w8ro will be kept.
+  ✓ Disconnected Hermes
+  ✓ Disconnected OpenCode
+  ✓ Removed the background service
+  ✓ Removed PATH from ~/.zshrc
+  ✓ Removed ~/.local/bin/w8ro
+  ✓ Kept accounts and settings in ~/.w8ro
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+  ✓ Will remove the background service, PATH entries, and ~/.local/bin/…
+  ✓ Accounts and settings in ~/.w8ro will be kept.
+  ✓ Disconnected Hermes
+  ✓ Disconnected OpenCode
+  ✓ Removed the background service
+  ✓ Removed PATH from ~/.zshrc
+  ✓ Removed ~/.local/bin/w8ro
+  ✓ Kept accounts and settings in ~/.w8ro
+
+  Next: to delete them, run: rm -rf ~/.w8ro
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+  ✓ Will remove the background service, PATH entries, and
+    ~/.local/bin/w8ro.
+  ✓ Accounts and settings in ~/.w8ro will be kept.
+  ✓ Disconnected Hermes
+  ✓ Disconnected OpenCode
+  ✓ Removed the background service
+  ✓ Removed PATH from ~/.zshrc
+  ✓ Removed ~/.local/bin/w8ro
+  ✓ Kept accounts and settings in ~/.w8ro
+
+  Next: to delete them, run: rm -rf ~/.w8ro
+mode: plain
+w8ro uninstall: Will disconnect: Hermes and OpenCode
+w8ro uninstall: Will remove the background service, PATH entries, and ~/.local/bin/w8ro.
+w8ro uninstall: Accounts and settings in ~/.w8ro will be kept.
+w8ro uninstall: Disconnected Hermes
+w8ro uninstall: Disconnected OpenCode
+w8ro uninstall: Removed the background service
+w8ro uninstall: Removed PATH from ~/.zshrc
+w8ro uninstall: Removed ~/.local/bin/w8ro
+w8ro uninstall: Kept accounts and settings in ~/.w8ro
+w8ro uninstall: next: to delete them, run: rm -rf ~/.w8ro

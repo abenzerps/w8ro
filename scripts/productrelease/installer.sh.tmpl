@@ -1,0 +1,100 @@
+#!/bin/sh
+main() {
+    set -f; IFS=$(printf ' \t\nx'); IFS=${IFS%x}
+    version=@VERSION@; minimum_macos_major=13; tmp=; curl_pid=; reader_pid=; go_pid=; go_started=0; creating=0; pending_create=0; interrupted=0; forwarded=0; active_line=0; pending_signal=
+    plain=1; sep='-'; good='[ok]'; active='*'; bad='[x]'; warn='[!]'
+    case ${LC_ALL:-${LC_CTYPE:-${LANG:-}}} in *[Uu][Tt][Ff]-8*|*[Uu][Tt][Ff]8*) sep='·'; good='✓'; active='●'; bad='✗'; warn='!';; esac
+    if [ -t 1 ] && [ "${TERM:-dumb}" != dumb ] && [ -z "${CI:-}" ]; then plain=0; fi
+    finish_line() { [ "$active_line" = 0 ] || { printf '\n'; active_line=0; }; }
+    emit() { finish_line; if [ "$plain" = 1 ]; then printf 'w8ro install: %s\n' "$2"; else msg=${2#error: }; printf '  %s %s\n' "$3" "${msg#warning: }"; fi; }
+    fail() { finish_line; emit error "error: $2 ($1)" "$bad" >&2; exit "${3:-1}"; }
+    cleanup() {
+        status=$?; trap - 0; trap '' HUP INT TERM; clean=0
+        for pid in "$curl_pid" "$reader_pid" "$go_pid"; do [ -z "$pid" ] || kill -TERM "$pid" 2>/dev/null; done
+        for pid in "$curl_pid" "$reader_pid" "$go_pid"; do [ -z "$pid" ] || wait "$pid" 2>/dev/null; done
+        if [ -n "$tmp" ]; then /bin/rm -f "$tmp/w8ro" "$tmp/stream" 2>/dev/null || clean=1; /bin/rmdir "$tmp" 2>/dev/null || clean=1; fi
+        if [ "$status" = 0 ] && [ "$clean" = 1 ]; then emit error "error: Cannot clean the download directory. Check permissions, then retry. (permission_denied)" "$bad" >&2; status=1; fi
+        exit "$status"
+    }
+    on_signal() {
+        interrupted=1; pending_signal=$1
+        if [ "$go_started" = 1 ]; then
+            if [ "$1" = TERM ] && [ "$forwarded" = 0 ] && [ -n "$go_pid" ]; then forwarded=1; kill -TERM "$go_pid" 2>/dev/null; fi
+            return
+        fi
+        [ "$creating" = 1 ] && { pending_create=1; return; }
+        emit warning 'warning: Interrupted; run the installer again to finish.' "$warn"; exit 130
+    }
+    trap cleanup 0; trap 'on_signal HUP' HUP; trap 'on_signal INT' INT; trap 'on_signal TERM' TERM
+    [ "$#" = 0 ] || fail invalid_arguments 'Unexpected arguments. Run the installer without arguments.' 2
+    uid=$(/usr/bin/id -u 2>/dev/null) || fail permission_denied 'Cannot identify the user. Check permissions.'
+    case $uid in ''|*[!0-9]*) fail permission_denied 'Cannot identify the user. Check permissions.';; esac
+    [ "$uid" != 0 ] || fail root_refused 'Cannot install as root. Run as your own user.'
+    os=$(/usr/bin/uname -s 2>/dev/null) || fail unsupported_platform 'Cannot identify the platform. Use a supported system.'
+    case $os in
+        Darwin)
+            [ "$(/usr/sbin/sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ] || fail unsupported_platform 'Needs macOS 13+ on arm64 or Linux x86_64.'
+            nl=$(printf '\nx'); nl=${nl%x}
+            mac=$(/usr/bin/sw_vers -productVersion 2>/dev/null && printf x) || fail unsupported_platform 'Cannot identify macOS. Use macOS 13 or newer.'
+            mac=${mac%x}; mac=${mac%"$nl"}
+            case $mac in ''|*[!0-9.]*|.*|*.|*..*) fail unsupported_platform 'Cannot identify macOS. Use macOS 13 or newer.';; esac
+            major=${mac%%.*}; while [ "${major#0}" != "$major" ]; do major=${major#0}; done; major=${major:-0}
+            [ "${#major}" -gt 2 ] || [ "$major" -ge "$minimum_macos_major" ] || fail unsupported_platform 'Needs macOS 13+ on arm64 or Linux x86_64.'
+            platform=darwin/arm64; url=@DARWIN_URL@; hash=@DARWIN_SHA256@; size=@DARWIN_SIZE@; sha=/usr/bin/shasum; sha_args='-a 256';;
+        Linux)
+            [ "$(/usr/bin/uname -m 2>/dev/null)" = x86_64 ] || fail unsupported_platform 'Needs macOS 13+ on arm64 or Linux x86_64.'
+            platform=linux/amd64; url=@LINUX_URL@; hash=@LINUX_SHA256@; size=@LINUX_SIZE@; sha=/usr/bin/sha256sum; sha_args=;;
+        *) fail unsupported_platform 'Needs macOS 13+ on arm64 or Linux x86_64.';;
+    esac
+    case ${HOME:-} in /*) ;; *) fail permission_denied 'Unsafe home directory. Check permissions.';; esac
+    case $HOME in /|*/|*//*|*/./*|*/../*|*/.|*/..) fail permission_denied 'Unsafe home directory. Check permissions.';; esac
+    meta=$(LC_ALL=C /bin/ls -ldn "$HOME" 2>/dev/null) || fail permission_denied 'Unsafe home directory. Check permissions.'
+    set -- $meta
+    case ${1:-} in d????w*|d???????w*) fail permission_denied 'Unsafe home directory. Check permissions.';; d*) ;; *) fail permission_denied 'Unsafe home directory. Check permissions.';; esac
+    [ "${3:-}" = "$uid" ] || fail permission_denied 'Unsafe home directory. Check permissions.'
+    for tool in /usr/bin/curl /usr/bin/mktemp /usr/bin/mkfifo /usr/bin/head /usr/bin/wc /bin/ls /bin/chmod /bin/rm /bin/rmdir "$sha"; do
+        [ -x "$tool" ] && continue; case $platform:$tool in linux/amd64:*/curl) fail unsupported_platform 'Needs curl. Run '"'"'sudo apt install curl'"'"' and try again.';; esac
+        fail unsupported_platform 'A required system tool is unavailable. Repair the system tools.'
+    done
+    tty=0
+    if [ -t 1 ]; then
+        if groups=$(/bin/ps -o tpgid= -o pgid= -p "$$" 2>/dev/null); then set -- $groups
+        if [ "$#" = 2 ] && [ "$1" = "$2" ] && [ "$1" != -1 ] && ( : </dev/tty ) 2>/dev/null; then tty=1; fi
+        fi
+    fi
+    proxy=${https_proxy:-${HTTPS_PROXY:-}}
+    case $proxy in *'@'*) fail permission_denied 'Proxy credentials are not supported. Use an unauthenticated proxy.';; ''|http://*|https://*) ;; *) fail permission_denied 'Unsupported proxy configuration. Use an HTTP or HTTPS proxy.';; esac
+    original_umask=$(umask); umask 077; creating=1
+    tmp=$(trap '' HUP INT TERM; /usr/bin/mktemp -d "$HOME/.w8ro-install.XXXXXX" 2>/dev/null); result=$?; creating=0
+    [ "$interrupted" = 0 ] || on_signal INT
+    [ "$result" = 0 ] && [ -n "$tmp" ] || fail permission_denied 'Cannot create a private download directory. Check permissions and free space.'
+    [ "$plain" = 1 ] || printf 'w8ro %s %s install\n' "$version" "$sep"
+    if [ "$plain" = 0 ]; then printf '  %s Downloading %s' "$active" "$version"; active_line=1; fi
+    /usr/bin/mkfifo "$tmp/stream" 2>/dev/null || fail permission_denied 'Cannot create the download stream. Check permissions and free space.'
+    /usr/bin/curl -q --silent --fail --location --globoff --disallow-username-in-url --proto '=https' --proto-redir '=https' --tlsv1.2 --max-redirs 3 --max-filesize 134217728 --connect-timeout 10 --max-time 600 --speed-limit 1024 --speed-time 30 --proxy "$proxy" --noproxy 'localhost,127.0.0.1,::1' "$url" >"$tmp/stream" 2>/dev/null & curl_pid=$!
+    /usr/bin/head -c "$((size + 1))" <"$tmp/stream" >"$tmp/w8ro" 2>/dev/null & reader_pid=$!
+    wait "$reader_pid"; result=$?; reader_pid=
+    [ "$result" = 0 ] || fail download_failed 'Download failed. Check the connection and free space, then retry.'
+    wait "$curl_pid"; result=$?; curl_pid=
+    [ "$result" = 0 ] || fail download_failed 'Download failed. Check the connection and free space, then retry.'
+    count=$({ /usr/bin/wc -c <"$tmp/w8ro"; } 2>/dev/null); set -- $count
+    [ "${1:-}" = "$size" ] || fail download_failed 'The download size is invalid. Retry the installer.'
+    digest=$({ "$sha" $sha_args <"$tmp/w8ro"; } 2>/dev/null) || fail candidate_invalid 'Cannot verify the download. Repair the system tools, then retry.'
+    set -- $digest; [ "${1:-}" = "$hash" ] || fail checksum_mismatch 'Download verification failed. Retry the installer.'
+    /bin/chmod 0700 "$tmp/w8ro" 2>/dev/null || fail permission_denied 'Cannot prepare the download. Check permissions.'
+    if [ "$active_line" = 1 ]; then printf '\r\033[2K'; active_line=0; fi
+    if [ "$plain" = 1 ]; then sep='-'; fi
+    emit done "Downloaded $version ($platform) $sep SHA-256 verified" "$good"
+    umask "$original_umask"
+    [ -x "$tmp/w8ro" ] || fail candidate_invalid 'Cannot execute the download. Check home directory permissions, then retry.'
+    run_child() {
+        ran=1; pending_create=0; creating=1; "$tmp/w8ro" install --from-bootstrap <&5 2>&4 4>&- 5<&- & go_pid=$!; go_started=1; creating=0
+        if [ "$pending_create" = 1 ] && [ "$forwarded" = 0 ]; then forwarded=1; kill -TERM "$go_pid" 2>/dev/null; fi
+        while :; do wait "$go_pid"; result=$?; [ "$interrupted" = 1 ] && kill -0 "$go_pid" 2>/dev/null || break; done
+        go_pid=
+    }
+    if [ "$tty" = 1 ]; then ran=0; { run_child 5</dev/tty; } 4>&2 2>/dev/null; [ "$ran" = 1 ] || fail permission_denied 'Cannot open the terminal. Retry in a foreground terminal.'; else run_child 5<&0 4>&2; fi
+    [ "$interrupted" = 0 ] || result=130
+    exit "$result"
+}
+main "$@"

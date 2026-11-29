@@ -1,0 +1,60 @@
+name: Bug report
+description: Report a problem with w8ro
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include tokens, authorization codes or links, raw provider responses, or the contents of files under `~/.w8ro`.
+        For security vulnerabilities, use [GitHub private vulnerability reporting](https://github.com/abenzerps/w8ro/security/advisories/new) instead of opening a public issue.
+  - type: input
+    id: version
+    attributes:
+      label: w8ro version
+      description: Output of `w8ro version`.
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS 13 or later (Apple silicon)
+        - Ubuntu 24.04 LTS or later (x86_64)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options:
+        - Hermes Agent
+        - OpenClaw
+        - OpenCode
+        - Other OpenAI-compatible
+        - None
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal commands or actions that reproduce the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected and actual behavior
+      description: Describe what you expected to happen and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of w8ro doctor
+      description: Paste sanitized `w8ro doctor` output if available.
+      render: shell
+    validations:
+      required: false

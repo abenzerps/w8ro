@@ -1,0 +1,7 @@
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/home/testuser/.config/systemd/user/w8ro.service
+DropInPaths=
+UnitFileState=enabled
+NeedDaemonReload=no

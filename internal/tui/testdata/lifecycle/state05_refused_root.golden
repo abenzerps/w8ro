@@ -1,0 +1,22 @@
+mode: dark
+[1mw8ro[m v1.4.2 · install
+---
+[1mw8ro[m v1.4.2 · install
+  ✗ Cannot install as root. Run as your own user. (root_refused)
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · install[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · install[m
+  [38;2;151;38;34m✗[m Cannot install as root. Run as your own user. (root_refused)
+mode: nocolor
+w8ro v1.4.2 · install
+---
+w8ro v1.4.2 · install
+  ✗ Cannot install as root. Run as your own user. (root_refused)
+mode: ascii
+[1mw8ro[m v1.4.2 - install
+---
+[1mw8ro[m v1.4.2 - install
+  [x] Cannot install as root. Run as your own user. (root_refused)
+mode: plain
+w8ro install: error: Cannot install as root. Run as your own user. (root_refused)

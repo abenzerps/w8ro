@@ -1,0 +1,943 @@
+{
+  "TestToolSchemaAppliesFrozenRepresentableSubset/missing type": {
+    "properties": {}
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/invalid type literal": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "null"
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/empty nested description": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "string",
+        "description": ""
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/empty property name": {
+    "type": "object",
+    "properties": {
+      "": {
+        "type": "string"
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/property schema wrong type": {
+    "type": "object",
+    "properties": {
+      "x": true
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/required empty item": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "string"
+      }
+    },
+    "required": [
+      ""
+    ]
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/required absent property": {
+    "type": "object",
+    "properties": {},
+    "required": [
+      "missing"
+    ]
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/array missing items": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "array"
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/array items wrong type": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "array",
+        "items": true
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/integer enum fractional": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "integer",
+        "enum": [
+          1.5
+        ]
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/string default wrong type": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "string",
+        "default": 1
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/string default outside enum": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "string",
+        "enum": [
+          "a"
+        ],
+        "default": "b"
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/integer bound fractional": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "integer",
+        "minimum": 1.5
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/integer inverted bounds": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 1
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/integer default below bound": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "integer",
+        "default": 0,
+        "minimum": 1
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/number default below exclusiveMinimum": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "number",
+        "default": 0,
+        "exclusiveMinimum": 0
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/number default below exclusiveMinimum 2": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "number",
+        "default": -1,
+        "exclusiveMinimum": 0
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/min items greater than max items": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2,
+        "maxItems": 1
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/root description": {
+    "type": "object",
+    "properties": {},
+    "description": "root"
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/additional properties": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/empty required": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/unknown root keyword": {
+    "type": "object",
+    "properties": {},
+    "title": "unsupported"
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/unknown nested keyword": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "string",
+        "format": "date"
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/unsupported union": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "string",
+        "oneOf": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/boolean enum": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "boolean",
+        "enum": [
+          true,
+          false
+        ]
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/fractional number default": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "number",
+        "default": 1.5
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/array outside max items": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "string",
+        "maxItems": 1
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/object outside properties": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "string",
+        "properties": {}
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/number bound minimum": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "number",
+        "minimum": 0
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/number bound maximum": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "number",
+        "maximum": 10
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/number bound fractional exclusiveMinimum": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "number",
+        "exclusiveMinimum": 0.5
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/integer exclusiveMinimum": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "integer",
+        "exclusiveMinimum": 0
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/string exclusiveMinimum": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "string",
+        "exclusiveMinimum": 0
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/boolean exclusiveMinimum": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "boolean",
+        "exclusiveMinimum": 0
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/array exclusiveMinimum": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "exclusiveMinimum": 0
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/object exclusiveMinimum": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "object",
+        "properties": {},
+        "exclusiveMinimum": 0
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/fractional default with exclusiveMinimum": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "number",
+        "default": 1.5,
+        "exclusiveMinimum": 0
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/anyOf with properties keyword": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "properties": {},
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/empty description on anyOf": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "description": "",
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/duplicate boolean variants": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "boolean"
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/duplicate array variants": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "anyOf": [
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/nested anyOf in variant": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "anyOf": [
+              {
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/array variant missing items": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "array"
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/nested combinator in array items": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/boolean variant with malformed default": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "anyOf": [
+          {
+            "type": "boolean",
+            "default": "not_a_bool"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/boolean variant with default true": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "anyOf": [
+          {
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/boolean variant with extraneous valid keyword": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "anyOf": [
+          {
+            "type": "boolean",
+            "minItems": 1
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/non-anyOf bare oneOf without type": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "oneOf": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/single variant anyOf": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/three variants": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "type": "string"
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/unsupported variant types string and number": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/array variant with non-string items": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/root level anyOf": {
+    "anyOf": [
+      {
+        "type": "boolean"
+      },
+      {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    ]
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/array items level anyOf": {
+    "type": "object",
+    "properties": {
+      "tags": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/anyOf with unsupported sibling keyword": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "title": "notify",
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/minLength greater than maxLength": {
+    "type": "object",
+    "properties": {
+      "q": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 5
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/default shorter than minLength": {
+    "type": "object",
+    "properties": {
+      "q": {
+        "type": "string",
+        "minLength": 5,
+        "default": "abc"
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/default longer than maxLength": {
+    "type": "object",
+    "properties": {
+      "q": {
+        "type": "string",
+        "maxLength": 3,
+        "default": "hello"
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/default unicode code points exceed maxLength": {
+    "type": "object",
+    "properties": {
+      "q": {
+        "type": "string",
+        "maxLength": 4,
+        "default": "café!"
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/format empty": {
+    "type": "object",
+    "properties": {
+      "q": {
+        "type": "string",
+        "format": ""
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/anyOf container with minLength": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "minLength": 5,
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/root dollarSchema unknown dialect": {
+    "$schema": "https://json-schema.org/draft/2026/schema",
+    "type": "object",
+    "properties": {
+      "q": {
+        "type": "string"
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/nested dollarSchema valid dialect in property": {
+    "type": "object",
+    "properties": {
+      "q": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "string"
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/nested dollarSchema valid dialect in items": {
+    "type": "object",
+    "properties": {
+      "list": {
+        "type": "array",
+        "items": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "string"
+        }
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/minLength exceeds maxInt32": {
+    "type": "object",
+    "properties": {
+      "q": {
+        "type": "string",
+        "minLength": 2147483648
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/maxLength exceeds maxInt32": {
+    "type": "object",
+    "properties": {
+      "q": {
+        "type": "string",
+        "maxLength": 3000000000
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/minLength on integer": {
+    "type": "object",
+    "properties": {
+      "q": {
+        "type": "integer",
+        "minLength": 1
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/maxLength on boolean": {
+    "type": "object",
+    "properties": {
+      "q": {
+        "type": "boolean",
+        "maxLength": 1
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/minLength at root object": {
+    "type": "object",
+    "minLength": 1,
+    "properties": {
+      "q": {
+        "type": "string"
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/minLength on direct array items": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/format on direct array items": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/format on integer": {
+    "type": "object",
+    "properties": {
+      "q": {
+        "type": "integer",
+        "format": "uri"
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/format unknown string": {
+    "type": "object",
+    "properties": {
+      "q": {
+        "type": "string",
+        "format": "custom-format"
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/format regex": {
+    "type": "object",
+    "properties": {
+      "q": {
+        "type": "string",
+        "format": "regex"
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/anyOf boolean variant with valid extraneous minLength": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "anyOf": [
+          {
+            "type": "boolean",
+            "minLength": 5
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/anyOf boolean variant with valid extraneous format": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "anyOf": [
+          {
+            "type": "boolean",
+            "format": "email"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaAppliesFrozenRepresentableSubset/fractional exclusiveMinimum with default": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "number",
+        "default": 2,
+        "exclusiveMinimum": 0.5
+      }
+    }
+  },
+  "TestToolSchemaOpenClawMCPKeywordsAcceptanceAndRejection/anyOf container with dollarSchema": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/non-anyOf string description with oneOf without type": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "description": "valid string",
+        "oneOf": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    }
+  },
+  "TestToolSchemaBoundedAnyOfAcceptanceAndRejection/type and anyOf together": {
+    "type": "object",
+    "properties": {
+      "notify": {
+        "type": "boolean",
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

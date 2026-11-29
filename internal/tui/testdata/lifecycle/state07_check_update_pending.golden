@@ -1,0 +1,38 @@
+mode: dark
+[1mw8ro[m v1.4.2 · update check
+---
+[1mw8ro[m v1.4.2 · update check
+  ✗ An interrupted update is pending; run 'w8ro update' to finish it. (…
+---
+[1mw8ro[m v1.4.2 · update check
+  ✗ An interrupted update is pending; run 'w8ro update' to finish it.
+    (update_pending)
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update check[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update check[m
+  [38;2;151;38;34m✗[m An interrupted update is pending; run 'w8ro update' to finish it. (…
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update check[m
+  [38;2;151;38;34m✗[m An interrupted update is pending; run 'w8ro update' to finish it.
+    (update_pending)
+mode: nocolor
+w8ro v1.4.2 · update check
+---
+w8ro v1.4.2 · update check
+  ✗ An interrupted update is pending; run 'w8ro update' to finish it. (…
+---
+w8ro v1.4.2 · update check
+  ✗ An interrupted update is pending; run 'w8ro update' to finish it.
+    (update_pending)
+mode: ascii
+[1mw8ro[m v1.4.2 - update check
+---
+[1mw8ro[m v1.4.2 - update check
+  [x] An interrupted update is pending; run 'w8ro update' to finish i...
+---
+[1mw8ro[m v1.4.2 - update check
+  [x] An interrupted update is pending; run 'w8ro update' to finish it.
+      (update_pending)
+mode: plain
+w8ro update check: error: An interrupted update is pending; run 'w8ro update' to finish it. (update_pending)

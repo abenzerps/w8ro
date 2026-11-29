@@ -1,0 +1,24 @@
+ w8ro.com test-version                                        Service ● Running
+ API http://127.0.0.1:8765/v1          Routing Automatic · 2 accounts available
+
+ Account
+ Label: alpha@example.invalid
+ Provider: Google Gemini
+ ● Status: Enabled
+ ● Sign-in: Ready
+ ● Setup: Ready
+ Actions
+ Disable
+ Prefer
+ Sign In Again
+ Refresh Models — Not available for this provider.
+ Delete
+ Technical details
+ Account ID: sentinel-alpha
+ Provider ID: google-gemini
+ Account kind: personal
+
+
+
+
+Enter Select  r Reload                                          ? Help  Esc Back

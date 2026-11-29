@@ -1,0 +1,38 @@
+mode: dark
+[1mw8ro[m v1.4.2 · update
+---
+[1mw8ro[m v1.4.2 · update
+  ✗ Could not verify the update information. Retry later. (channel_inva…
+---
+[1mw8ro[m v1.4.2 · update
+  ✗ Could not verify the update information. Retry later.
+    (channel_invalid)
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+  [38;2;151;38;34m✗[m Could not verify the update information. Retry later. (channel_inva…
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+  [38;2;151;38;34m✗[m Could not verify the update information. Retry later.
+    (channel_invalid)
+mode: nocolor
+w8ro v1.4.2 · update
+---
+w8ro v1.4.2 · update
+  ✗ Could not verify the update information. Retry later. (channel_inva…
+---
+w8ro v1.4.2 · update
+  ✗ Could not verify the update information. Retry later.
+    (channel_invalid)
+mode: ascii
+[1mw8ro[m v1.4.2 - update
+---
+[1mw8ro[m v1.4.2 - update
+  [x] Could not verify the update information. Retry later. (channel_...
+---
+[1mw8ro[m v1.4.2 - update
+  [x] Could not verify the update information. Retry later.
+      (channel_invalid)
+mode: plain
+w8ro update: error: Could not verify the update information. Retry later. (channel_invalid)

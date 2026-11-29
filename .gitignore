@@ -1,0 +1,8 @@
+.DS_Store
+/.w8ro/
+/dist/
+/w8ro
+*.test
+coverage.out
+.env
+.env.*

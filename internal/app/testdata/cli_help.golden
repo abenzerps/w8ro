@@ -1,0 +1,514 @@
+--- help: root ---
+w8ro
+
+Usage:
+  w8ro <command> [arguments]
+
+Commands:
+  install   Install or repair the current binary and background service
+  update    Check for or install a verified product update
+  uninstall Remove w8ro and optionally delete accounts and settings
+  setup     Set up accounts, platforms, and the service
+  account   Manage accounts
+  api-key   Manage API keys
+  models    Manage the model catalog
+  quota     Inspect and refresh quota
+  gateway   Run and inspect the gateway
+  platform  Manage platform connections
+  service   Manage the service
+  doctor    Check the system, local state and updates
+  version   Show version
+  help      Show help
+
+Flags:
+  -h, --help     Show help
+      --version  Show version
+
+Run 'w8ro <command> --help' for details.
+--- end ---
+
+--- help: account ---
+w8ro account
+
+Usage:
+  w8ro account <action> [arguments]
+
+Actions:
+  add      Add a Google Gemini personal account
+  reauth   Reauthenticate an account
+  enable   Enable an account
+  disable  Disable an account
+  delete   Delete a local account
+  prefer   Prefer an account for the running gateway
+  list     List accounts
+
+Flags:
+  -h, --help  Show help
+
+Run 'w8ro account <action> --help' for details.
+--- end ---
+
+--- help: account add ---
+w8ro account add
+
+Usage:
+  w8ro account add google-gemini --kind personal
+
+Flags:
+      --kind personal  Use a personal account
+  -h, --help           Show help
+--- end ---
+
+--- help: account reauth ---
+w8ro account reauth
+
+Usage:
+  w8ro account reauth <account-id>
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: account enable ---
+w8ro account enable
+
+Usage:
+  w8ro account enable <account-id>
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: account disable ---
+w8ro account disable
+
+Usage:
+  w8ro account disable <account-id>
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: account delete ---
+w8ro account delete
+
+Usage:
+  w8ro account delete <account-id>
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: account prefer ---
+w8ro account prefer
+
+Usage:
+  w8ro account prefer <account-id>
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: account list ---
+w8ro account list
+
+Usage:
+  w8ro account list [--json]
+
+Flags:
+      --json  Output JSON
+  -h, --help  Show help
+--- end ---
+
+--- help: api-key ---
+w8ro api-key
+
+Usage:
+  w8ro api-key <action> [arguments]
+
+Actions:
+  create  Create an API key
+  list    List API keys
+  delete  Delete an API key
+
+Flags:
+  -h, --help  Show help
+
+Run 'w8ro api-key <action> --help' for details.
+--- end ---
+
+--- help: api-key create ---
+w8ro api-key create
+
+Usage:
+  w8ro api-key create --name <name> [--show-key]
+
+Flags:
+      --name <name>  Set the API key name
+      --show-key     Allow key output to non-terminal stdout
+  -h, --help         Show help
+
+Names must not start with '-'.
+--- end ---
+
+--- help: api-key list ---
+w8ro api-key list
+
+Usage:
+  w8ro api-key list [--json]
+
+Flags:
+      --json  Output JSON
+  -h, --help  Show help
+--- end ---
+
+--- help: api-key delete ---
+w8ro api-key delete
+
+Usage:
+  w8ro api-key delete <key-id>
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: models ---
+w8ro models
+
+Usage:
+  w8ro models <action> [arguments]
+
+Actions:
+  list     List catalog models
+  refresh  Refresh the model catalog
+
+Flags:
+  -h, --help  Show help
+
+Run 'w8ro models <action> --help' for details.
+--- end ---
+
+--- help: models list ---
+w8ro models list
+
+Usage:
+  w8ro models list [--json]
+
+Flags:
+      --json  Output JSON
+  -h, --help  Show help
+--- end ---
+
+--- help: models refresh ---
+w8ro models refresh
+
+Usage:
+  w8ro models refresh [--account <account-id>]
+
+Flags:
+      --account <account-id>  Refresh only this account
+  -h, --help                  Show help
+--- end ---
+
+--- help: quota ---
+w8ro quota
+
+Usage:
+  w8ro quota <action> [arguments]
+
+Actions:
+  show     Show cached quota
+  refresh  Refresh account quota
+
+Flags:
+  -h, --help  Show help
+
+Run 'w8ro quota <action> --help' for details.
+--- end ---
+
+--- help: quota show ---
+w8ro quota show
+
+Usage:
+  w8ro quota show [--json]
+
+Flags:
+      --json  Output JSON
+  -h, --help  Show help
+--- end ---
+
+--- help: quota refresh ---
+w8ro quota refresh
+
+Usage:
+  w8ro quota refresh
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: gateway ---
+w8ro gateway
+
+Usage:
+  w8ro gateway <action> [arguments]
+
+Actions:
+  serve   Run the gateway in the foreground
+  status  Show gateway status
+
+Flags:
+  -h, --help  Show help
+
+Run 'w8ro gateway <action> --help' for details.
+--- end ---
+
+--- help: gateway serve ---
+w8ro gateway serve
+
+Usage:
+  w8ro gateway serve
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: gateway status ---
+w8ro gateway status
+
+Usage:
+  w8ro gateway status [--json]
+
+Flags:
+      --json  Output JSON
+  -h, --help  Show help
+--- end ---
+
+--- help: platform ---
+w8ro platform
+
+Usage:
+  w8ro platform <action> hermes|openclaw|opencode
+
+Actions:
+  inspect  Inspect a platform connection
+  setup    Connect a platform
+  status   Show platform connection status
+  repair   Repair a platform connection
+  remove   Disconnect a platform
+
+Flags:
+  -h, --help  Show help
+
+Run 'w8ro platform <action> --help' for details.
+--- end ---
+
+--- help: platform inspect ---
+w8ro platform inspect
+
+Usage:
+  w8ro platform inspect hermes|openclaw|opencode
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: platform setup ---
+w8ro platform setup
+
+Usage:
+  w8ro platform setup hermes|openclaw|opencode
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: platform status ---
+w8ro platform status
+
+Usage:
+  w8ro platform status hermes|openclaw|opencode [--json]
+
+Flags:
+      --json  Output JSON
+  -h, --help  Show help
+--- end ---
+
+--- help: platform repair ---
+w8ro platform repair
+
+Usage:
+  w8ro platform repair hermes|openclaw|opencode
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: platform remove ---
+w8ro platform remove
+
+Usage:
+  w8ro platform remove hermes|openclaw|opencode
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: service ---
+w8ro service
+
+Usage:
+  w8ro service <action>
+
+Actions:
+  install    Install the managed service
+  start      Start the managed service
+  stop       Stop the managed service
+  restart    Restart the managed service
+  status     Show managed service status
+  uninstall  Uninstall the managed service
+
+Flags:
+  -h, --help  Show help
+
+Run 'w8ro service <action> --help' for details.
+--- end ---
+
+--- help: service install ---
+w8ro service install
+
+Usage:
+  w8ro service install
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: service start ---
+w8ro service start
+
+Usage:
+  w8ro service start
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: service stop ---
+w8ro service stop
+
+Usage:
+  w8ro service stop
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: service restart ---
+w8ro service restart
+
+Usage:
+  w8ro service restart
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: service status ---
+w8ro service status
+
+Usage:
+  w8ro service status
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: service uninstall ---
+w8ro service uninstall
+
+Usage:
+  w8ro service uninstall
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: install ---
+w8ro install
+
+Usage:
+  w8ro install [--no-launch]
+
+Flags:
+      --no-launch  Do not open the TUI after installation
+  -h, --help       Show help
+--- end ---
+
+--- help: uninstall ---
+w8ro uninstall
+
+Usage:
+  w8ro uninstall [--yes] [--keep-connections] [--purge]
+
+Flags:
+      --yes               Use default answers without prompting
+      --keep-connections  Keep platform connections
+      --purge             Also delete accounts and settings in ~/.w8ro
+  -h, --help              Show help for uninstall
+--- end ---
+
+--- help: update ---
+w8ro update
+
+Usage:
+  w8ro update [--check | --rollback | --background-check=<on|off>]
+
+Flags:
+      --check                      Check for updates without changing any files
+      --rollback                   Restore the previous installed version
+      --background-check=<on|off>  Enable or disable background update checks
+  -h, --help                       Show help for update
+--- end ---
+
+--- help: setup ---
+w8ro setup
+
+Usage:
+  w8ro setup
+
+Flags:
+  -h, --help  Show help
+--- end ---
+
+--- help: doctor ---
+w8ro doctor
+
+Usage:
+  w8ro doctor [--json]
+
+Flags:
+      --json  Output JSON
+  -h, --help  Show help
+--- end ---
+
+--- help: version ---
+w8ro version
+
+Usage:
+  w8ro version [--json]
+
+Flags:
+      --json  Output JSON
+  -h, --help  Show help
+--- end ---
+
+--- help: help ---
+w8ro help
+
+Usage:
+  w8ro help [<command> [<action>]]
+
+Flags:
+  -h, --help  Show help
+--- end ---

@@ -1,0 +1,88 @@
+mode: dark
+[1mw8ro[m v1.4.2 · uninstall
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Disconnected Hermes
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Disconnected Hermes
+  ✗ Could not disconnect OpenCode. Fix its configuration, …
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Disconnected Hermes
+  ✗ Could not disconnect OpenCode. Fix its configuration, …
+      Stopped at OpenCode; the service, PATH entries, inst…
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Disconnected Hermes
+  ✗ Could not disconnect OpenCode. Fix its configuration,
+    then retry. (uninstall_blocked)
+      Stopped at OpenCode; the service, PATH entries,
+      installation files, and data were kept.
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+  [38;2;27;113;76m✓[m Disconnected Hermes
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+  [38;2;27;113;76m✓[m Disconnected Hermes
+  [38;2;151;38;34m✗[m Could not disconnect OpenCode. Fix its configuration, …
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+  [38;2;27;113;76m✓[m Disconnected Hermes
+  [38;2;151;38;34m✗[m Could not disconnect OpenCode. Fix its configuration, …
+      [38;2;92;100;112mStopped at OpenCode; the service, PATH entries, inst[m[38;2;92;100;112m…[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+  [38;2;27;113;76m✓[m Disconnected Hermes
+  [38;2;151;38;34m✗[m Could not disconnect OpenCode. Fix its configuration,
+    then retry. (uninstall_blocked)
+      [38;2;92;100;112mStopped at OpenCode; the service, PATH entries,[m
+      [38;2;92;100;112minstallation files, and data were kept.[m
+mode: nocolor
+w8ro v1.4.2 · uninstall
+---
+w8ro v1.4.2 · uninstall
+  ✓ Disconnected Hermes
+---
+w8ro v1.4.2 · uninstall
+  ✓ Disconnected Hermes
+  ✗ Could not disconnect OpenCode. Fix its configuration, …
+---
+w8ro v1.4.2 · uninstall
+  ✓ Disconnected Hermes
+  ✗ Could not disconnect OpenCode. Fix its configuration, …
+      Stopped at OpenCode; the service, PATH entries, inst…
+---
+w8ro v1.4.2 · uninstall
+  ✓ Disconnected Hermes
+  ✗ Could not disconnect OpenCode. Fix its configuration,
+    then retry. (uninstall_blocked)
+      Stopped at OpenCode; the service, PATH entries,
+      installation files, and data were kept.
+mode: ascii
+[1mw8ro[m v1.4.2 - uninstall
+---
+[1mw8ro[m v1.4.2 - uninstall
+  [ok] Disconnected Hermes
+---
+[1mw8ro[m v1.4.2 - uninstall
+  [ok] Disconnected Hermes
+  [x] Could not disconnect OpenCode. Fix its configurati...
+---
+[1mw8ro[m v1.4.2 - uninstall
+  [ok] Disconnected Hermes
+  [x] Could not disconnect OpenCode. Fix its configurati...
+      Stopped at OpenCode; the service, PATH entries, in...
+---
+[1mw8ro[m v1.4.2 - uninstall
+  [ok] Disconnected Hermes
+  [x] Could not disconnect OpenCode. Fix its configuration,
+      then retry. (uninstall_blocked)
+      Stopped at OpenCode; the service, PATH entries,
+      installation files, and data were kept.
+mode: plain
+w8ro uninstall: Disconnected Hermes
+w8ro uninstall: error: Could not disconnect OpenCode. Fix its configuration, then retry. (uninstall_blocked)
+w8ro uninstall: Stopped at OpenCode; the service, PATH entries, installation files, and data were kept.

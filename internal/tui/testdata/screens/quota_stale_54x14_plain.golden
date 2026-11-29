@@ -1,0 +1,14 @@
+ w8ro.com test-version
+ API http://127.0.0.1:8765/v1
+ Service ● Running
+ Routing Automatic · 2 accounts available
+ [↓ 1/23] Quota Status
+ Refresh All
+
+ alpha@example.invalid
+ ! Stale · last updated 2h 30m ago
+ Alpha pool                          pulse   99% ↻ 3h
+ Alpha pool                          cycle   96% ↻ 3d
+ Bravo pool                          pulse   93% ↻ 3h
+ Bravo pool                          cycle   90% ↻ 3d
+Enter Select                          ? Help  Esc Back

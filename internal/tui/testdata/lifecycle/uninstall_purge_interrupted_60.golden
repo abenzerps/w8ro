@@ -1,0 +1,88 @@
+mode: dark
+[1mw8ro[m v1.4.2 · uninstall
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Removed accounts and settings in ~/.w8ro
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Removed accounts and settings in ~/.w8ro
+  ! Deleting local data does not revoke Google's authoriza…
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Removed accounts and settings in ~/.w8ro
+  ! Deleting local data does not revoke Google's authoriza…
+  ! Interrupted; local data was deleted. Run 'w8ro uninsta…
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Removed accounts and settings in ~/.w8ro
+  ! Deleting local data does not revoke Google's
+    authorization.
+  ! Interrupted; local data was deleted. Run 'w8ro
+    uninstall' again to finish.
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+  [38;2;27;113;76m✓[m Removed accounts and settings in ~/.w8ro
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+  [38;2;27;113;76m✓[m Removed accounts and settings in ~/.w8ro
+  [38;2;143;84;6m![m Deleting local data does not revoke Google's authoriza…
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+  [38;2;27;113;76m✓[m Removed accounts and settings in ~/.w8ro
+  [38;2;143;84;6m![m Deleting local data does not revoke Google's authoriza…
+  [38;2;143;84;6m![m Interrupted; local data was deleted. Run 'w8ro uninsta…
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+  [38;2;27;113;76m✓[m Removed accounts and settings in ~/.w8ro
+  [38;2;143;84;6m![m Deleting local data does not revoke Google's
+    authorization.
+  [38;2;143;84;6m![m Interrupted; local data was deleted. Run 'w8ro
+    uninstall' again to finish.
+mode: nocolor
+w8ro v1.4.2 · uninstall
+---
+w8ro v1.4.2 · uninstall
+  ✓ Removed accounts and settings in ~/.w8ro
+---
+w8ro v1.4.2 · uninstall
+  ✓ Removed accounts and settings in ~/.w8ro
+  ! Deleting local data does not revoke Google's authoriza…
+---
+w8ro v1.4.2 · uninstall
+  ✓ Removed accounts and settings in ~/.w8ro
+  ! Deleting local data does not revoke Google's authoriza…
+  ! Interrupted; local data was deleted. Run 'w8ro uninsta…
+---
+w8ro v1.4.2 · uninstall
+  ✓ Removed accounts and settings in ~/.w8ro
+  ! Deleting local data does not revoke Google's
+    authorization.
+  ! Interrupted; local data was deleted. Run 'w8ro
+    uninstall' again to finish.
+mode: ascii
+[1mw8ro[m v1.4.2 - uninstall
+---
+[1mw8ro[m v1.4.2 - uninstall
+  [ok] Removed accounts and settings in ~/.w8ro
+---
+[1mw8ro[m v1.4.2 - uninstall
+  [ok] Removed accounts and settings in ~/.w8ro
+  [!] Deleting local data does not revoke Google's autho...
+---
+[1mw8ro[m v1.4.2 - uninstall
+  [ok] Removed accounts and settings in ~/.w8ro
+  [!] Deleting local data does not revoke Google's autho...
+  [!] Interrupted; local data was deleted. Run 'w8ro uni...
+---
+[1mw8ro[m v1.4.2 - uninstall
+  [ok] Removed accounts and settings in ~/.w8ro
+  [!] Deleting local data does not revoke Google's
+      authorization.
+  [!] Interrupted; local data was deleted. Run 'w8ro
+      uninstall' again to finish.
+mode: plain
+w8ro uninstall: Removed accounts and settings in ~/.w8ro
+w8ro uninstall: warning: Deleting local data does not revoke Google's authorization.
+w8ro uninstall: warning: Interrupted; local data was deleted. Run 'w8ro uninstall' again to finish.

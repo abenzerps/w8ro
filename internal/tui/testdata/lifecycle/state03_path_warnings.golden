@@ -1,0 +1,181 @@
+mode: dark
+[1mw8ro[m v1.4.2 · install
+---
+[1mw8ro[m v1.4.2 · install
+
+  Next: add the line above, then run 'w8ro'.
+---
+[1mw8ro[m v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+
+  Next: add the line above, then run 'w8ro'.
+---
+[1mw8ro[m v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ! Could not update ~/.zshrc; add this line to it:
+
+  Next: add the line above, then run 'w8ro'.
+---
+[1mw8ro[m v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ! Could not update ~/.zshrc; add this line to it:
+      export PATH="$HOME/.local/bin:$PATH"
+
+  Next: add the line above, then run 'w8ro'.
+---
+[1mw8ro[m v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ! Could not update ~/.zshrc; add this line to it:
+      export PATH="$HOME/.local/bin:$PATH"
+  ! Another w8ro appears earlier in PATH; the shell may run it instead.
+
+  Next: add the line above, then run 'w8ro'.
+---
+[1mw8ro[m v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ! Could not update ~/.zshrc; add this line to it:
+      export PATH="$HOME/.local/bin:$PATH"
+  ! Another w8ro appears earlier in PATH; the shell may run it instead.
+  ✓ Started background service (http://127.0.0.1:8765)
+
+  Next: add the line above, then run 'w8ro'.
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · install[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · install[m
+
+  [38;2;92;100;112mNext:[m add the line above, then run 'w8ro'.
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · install[m
+  [38;2;27;113;76m✓[m Installed binary to ~/.local/bin/w8ro
+
+  [38;2;92;100;112mNext:[m add the line above, then run 'w8ro'.
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · install[m
+  [38;2;27;113;76m✓[m Installed binary to ~/.local/bin/w8ro
+  [38;2;143;84;6m![m Could not update ~/.zshrc; add this line to it:
+
+  [38;2;92;100;112mNext:[m add the line above, then run 'w8ro'.
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · install[m
+  [38;2;27;113;76m✓[m Installed binary to ~/.local/bin/w8ro
+  [38;2;143;84;6m![m Could not update ~/.zshrc; add this line to it:
+      [38;2;92;100;112mexport PATH="$HOME/.local/bin:$PATH"[m
+
+  [38;2;92;100;112mNext:[m add the line above, then run 'w8ro'.
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · install[m
+  [38;2;27;113;76m✓[m Installed binary to ~/.local/bin/w8ro
+  [38;2;143;84;6m![m Could not update ~/.zshrc; add this line to it:
+      [38;2;92;100;112mexport PATH="$HOME/.local/bin:$PATH"[m
+  [38;2;143;84;6m![m Another w8ro appears earlier in PATH; the shell may run it instead.
+
+  [38;2;92;100;112mNext:[m add the line above, then run 'w8ro'.
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · install[m
+  [38;2;27;113;76m✓[m Installed binary to ~/.local/bin/w8ro
+  [38;2;143;84;6m![m Could not update ~/.zshrc; add this line to it:
+      [38;2;92;100;112mexport PATH="$HOME/.local/bin:$PATH"[m
+  [38;2;143;84;6m![m Another w8ro appears earlier in PATH; the shell may run it instead.
+  [38;2;27;113;76m✓[m Started background service (http://127.0.0.1:8765)
+
+  [38;2;92;100;112mNext:[m add the line above, then run 'w8ro'.
+mode: nocolor
+w8ro v1.4.2 · install
+---
+w8ro v1.4.2 · install
+
+  Next: add the line above, then run 'w8ro'.
+---
+w8ro v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+
+  Next: add the line above, then run 'w8ro'.
+---
+w8ro v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ! Could not update ~/.zshrc; add this line to it:
+
+  Next: add the line above, then run 'w8ro'.
+---
+w8ro v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ! Could not update ~/.zshrc; add this line to it:
+      export PATH="$HOME/.local/bin:$PATH"
+
+  Next: add the line above, then run 'w8ro'.
+---
+w8ro v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ! Could not update ~/.zshrc; add this line to it:
+      export PATH="$HOME/.local/bin:$PATH"
+  ! Another w8ro appears earlier in PATH; the shell may run it instead.
+
+  Next: add the line above, then run 'w8ro'.
+---
+w8ro v1.4.2 · install
+  ✓ Installed binary to ~/.local/bin/w8ro
+  ! Could not update ~/.zshrc; add this line to it:
+      export PATH="$HOME/.local/bin:$PATH"
+  ! Another w8ro appears earlier in PATH; the shell may run it instead.
+  ✓ Started background service (http://127.0.0.1:8765)
+
+  Next: add the line above, then run 'w8ro'.
+mode: ascii
+[1mw8ro[m v1.4.2 - install
+---
+[1mw8ro[m v1.4.2 - install
+
+  Next: add the line above, then run 'w8ro'.
+---
+[1mw8ro[m v1.4.2 - install
+  [ok] Installed binary to ~/.local/bin/w8ro
+
+  Next: add the line above, then run 'w8ro'.
+---
+[1mw8ro[m v1.4.2 - install
+  [ok] Installed binary to ~/.local/bin/w8ro
+  [!] Could not update ~/.zshrc; add this line to it:
+
+  Next: add the line above, then run 'w8ro'.
+---
+[1mw8ro[m v1.4.2 - install
+  [ok] Installed binary to ~/.local/bin/w8ro
+  [!] Could not update ~/.zshrc; add this line to it:
+      export PATH="$HOME/.local/bin:$PATH"
+
+  Next: add the line above, then run 'w8ro'.
+---
+[1mw8ro[m v1.4.2 - install
+  [ok] Installed binary to ~/.local/bin/w8ro
+  [!] Could not update ~/.zshrc; add this line to it:
+      export PATH="$HOME/.local/bin:$PATH"
+  [!] Another w8ro appears earlier in PATH; the shell may run it inst...
+
+  Next: add the line above, then run 'w8ro'.
+---
+[1mw8ro[m v1.4.2 - install
+  [ok] Installed binary to ~/.local/bin/w8ro
+  [!] Could not update ~/.zshrc; add this line to it:
+      export PATH="$HOME/.local/bin:$PATH"
+  [!] Another w8ro appears earlier in PATH; the shell may run it inst...
+  [ok] Started background service (http://127.0.0.1:8765)
+
+  Next: add the line above, then run 'w8ro'.
+---
+[1mw8ro[m v1.4.2 - install
+  [ok] Installed binary to ~/.local/bin/w8ro
+  [!] Could not update ~/.zshrc; add this line to it:
+      export PATH="$HOME/.local/bin:$PATH"
+  [!] Another w8ro appears earlier in PATH; the shell may run it
+      instead.
+  [ok] Started background service (http://127.0.0.1:8765)
+
+  Next: add the line above, then run 'w8ro'.
+mode: plain
+w8ro install: Installed binary to ~/.local/bin/w8ro
+w8ro install: warning: Could not update ~/.zshrc; add this line to it:
+w8ro install: export PATH="$HOME/.local/bin:$PATH"
+w8ro install: warning: Another w8ro appears earlier in PATH; the shell may run it instead.
+w8ro install: Started background service (http://127.0.0.1:8765)
+w8ro install: next: add the line above, then run 'w8ro'.

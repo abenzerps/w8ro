@@ -1,0 +1,38 @@
+mode: dark
+[1mw8ro[m v1.4.2 · update
+---
+[1mw8ro[m v1.4.2 · update
+  ✗ Could not check for updates. Check your connection and retry. (chan…
+---
+[1mw8ro[m v1.4.2 · update
+  ✗ Could not check for updates. Check your connection and retry.
+    (channel_unavailable)
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+  [38;2;151;38;34m✗[m Could not check for updates. Check your connection and retry. (chan…
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · update[m
+  [38;2;151;38;34m✗[m Could not check for updates. Check your connection and retry.
+    (channel_unavailable)
+mode: nocolor
+w8ro v1.4.2 · update
+---
+w8ro v1.4.2 · update
+  ✗ Could not check for updates. Check your connection and retry. (chan…
+---
+w8ro v1.4.2 · update
+  ✗ Could not check for updates. Check your connection and retry.
+    (channel_unavailable)
+mode: ascii
+[1mw8ro[m v1.4.2 - update
+---
+[1mw8ro[m v1.4.2 - update
+  [x] Could not check for updates. Check your connection and retry. (...
+---
+[1mw8ro[m v1.4.2 - update
+  [x] Could not check for updates. Check your connection and retry.
+      (channel_unavailable)
+mode: plain
+w8ro update: error: Could not check for updates. Check your connection and retry. (channel_unavailable)

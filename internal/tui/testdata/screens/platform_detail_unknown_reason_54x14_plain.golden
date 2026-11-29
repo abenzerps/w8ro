@@ -1,0 +1,14 @@
+ w8ro.com test-version
+ API http://127.0.0.1:8765/v1
+ Service ● Running
+ Routing Automatic · 2 accounts available
+ [↓ 1/11] Test Platform
+ ● Status: Connected
+ ● Model list: Needs repair
+ ● Reason: adapter_cli_unavailable
+ ● Run: w8ro platform repair test-platform
+ Actions
+ Repair
+ Remove
+ Technical details
+Enter Select                          ? Help  Esc Back

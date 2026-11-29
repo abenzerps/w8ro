@@ -1,0 +1,14 @@
+{
+  "messages": [
+    {
+      "content": "SENTINEL_DEVELOPER_INSTRUCTIONS",
+      "role": "developer"
+    },
+    {
+      "content": "SENTINEL_USER_CONTENT",
+      "role": "user"
+    }
+  ],
+  "model": "SENTINEL_HOST_MODEL",
+  "stream": false
+}

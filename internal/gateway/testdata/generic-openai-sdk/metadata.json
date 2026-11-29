@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {
+      "content": "SENTINEL_USER_CONTENT",
+      "role": "user"
+    }
+  ],
+  "metadata": {
+    "trace": "SENTINEL_TRACE"
+  },
+  "model": "SENTINEL_HOST_MODEL",
+  "stream": false
+}

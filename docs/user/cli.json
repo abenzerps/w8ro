@@ -1,0 +1,593 @@
+{
+  "commands": [
+    {
+      "path": [
+        "w8ro",
+        "install"
+      ],
+      "description": "Install or repair the current binary and background service",
+      "usage": [
+        "w8ro install [--no-launch]"
+      ],
+      "flags": [
+        {
+          "flag": "--no-launch",
+          "description": "Do not open the TUI after installation"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "path": [
+        "w8ro",
+        "update"
+      ],
+      "description": "Check for or install a verified product update",
+      "usage": [
+        "w8ro update [--check | --rollback | --background-check=<on|off>]"
+      ],
+      "flags": [
+        {
+          "flag": "--check",
+          "description": "Check for updates without changing any files"
+        },
+        {
+          "flag": "--rollback",
+          "description": "Restore the previous installed version"
+        },
+        {
+          "flag": "--background-check=<on|off>",
+          "description": "Enable or disable background update checks"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "path": [
+        "w8ro",
+        "uninstall"
+      ],
+      "description": "Remove w8ro and optionally delete accounts and settings",
+      "usage": [
+        "w8ro uninstall [--yes] [--keep-connections] [--purge]"
+      ],
+      "flags": [
+        {
+          "flag": "--yes",
+          "description": "Use default answers without prompting"
+        },
+        {
+          "flag": "--keep-connections",
+          "description": "Keep platform connections"
+        },
+        {
+          "flag": "--purge",
+          "description": "Also delete accounts and settings in ~/.w8ro"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "path": [
+        "w8ro",
+        "setup"
+      ],
+      "description": "Set up accounts, platforms, and the service",
+      "usage": [
+        "w8ro setup"
+      ],
+      "flags": [],
+      "actions": []
+    },
+    {
+      "path": [
+        "w8ro",
+        "account"
+      ],
+      "description": "Manage accounts",
+      "usage": [
+        "w8ro account <action> [arguments]"
+      ],
+      "flags": [],
+      "actions": [
+        {
+          "path": [
+            "w8ro",
+            "account",
+            "add"
+          ],
+          "description": "Add a Google Gemini personal account",
+          "usage": [
+            "w8ro account add google-gemini --kind personal"
+          ],
+          "flags": [
+            {
+              "flag": "--kind personal",
+              "description": "Use a personal account"
+            }
+          ]
+        },
+        {
+          "path": [
+            "w8ro",
+            "account",
+            "reauth"
+          ],
+          "description": "Reauthenticate an account",
+          "usage": [
+            "w8ro account reauth <account-id>"
+          ],
+          "flags": []
+        },
+        {
+          "path": [
+            "w8ro",
+            "account",
+            "enable"
+          ],
+          "description": "Enable an account",
+          "usage": [
+            "w8ro account enable <account-id>"
+          ],
+          "flags": []
+        },
+        {
+          "path": [
+            "w8ro",
+            "account",
+            "disable"
+          ],
+          "description": "Disable an account",
+          "usage": [
+            "w8ro account disable <account-id>"
+          ],
+          "flags": []
+        },
+        {
+          "path": [
+            "w8ro",
+            "account",
+            "delete"
+          ],
+          "description": "Delete a local account",
+          "usage": [
+            "w8ro account delete <account-id>"
+          ],
+          "flags": []
+        },
+        {
+          "path": [
+            "w8ro",
+            "account",
+            "prefer"
+          ],
+          "description": "Prefer an account for the running gateway",
+          "usage": [
+            "w8ro account prefer <account-id>"
+          ],
+          "flags": []
+        },
+        {
+          "path": [
+            "w8ro",
+            "account",
+            "list"
+          ],
+          "description": "List accounts",
+          "usage": [
+            "w8ro account list [--json]"
+          ],
+          "flags": [
+            {
+              "flag": "--json",
+              "description": "Output JSON"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": [
+        "w8ro",
+        "api-key"
+      ],
+      "description": "Manage API keys",
+      "usage": [
+        "w8ro api-key <action> [arguments]"
+      ],
+      "flags": [],
+      "actions": [
+        {
+          "path": [
+            "w8ro",
+            "api-key",
+            "create"
+          ],
+          "description": "Create an API key",
+          "usage": [
+            "w8ro api-key create --name <name> [--show-key]"
+          ],
+          "flags": [
+            {
+              "flag": "--name <name>",
+              "description": "Set the API key name"
+            },
+            {
+              "flag": "--show-key",
+              "description": "Allow key output to non-terminal stdout"
+            }
+          ]
+        },
+        {
+          "path": [
+            "w8ro",
+            "api-key",
+            "list"
+          ],
+          "description": "List API keys",
+          "usage": [
+            "w8ro api-key list [--json]"
+          ],
+          "flags": [
+            {
+              "flag": "--json",
+              "description": "Output JSON"
+            }
+          ]
+        },
+        {
+          "path": [
+            "w8ro",
+            "api-key",
+            "delete"
+          ],
+          "description": "Delete an API key",
+          "usage": [
+            "w8ro api-key delete <key-id>"
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "path": [
+        "w8ro",
+        "models"
+      ],
+      "description": "Manage the model catalog",
+      "usage": [
+        "w8ro models <action> [arguments]"
+      ],
+      "flags": [],
+      "actions": [
+        {
+          "path": [
+            "w8ro",
+            "models",
+            "list"
+          ],
+          "description": "List catalog models",
+          "usage": [
+            "w8ro models list [--json]"
+          ],
+          "flags": [
+            {
+              "flag": "--json",
+              "description": "Output JSON"
+            }
+          ]
+        },
+        {
+          "path": [
+            "w8ro",
+            "models",
+            "refresh"
+          ],
+          "description": "Refresh the model catalog",
+          "usage": [
+            "w8ro models refresh [--account <account-id>]"
+          ],
+          "flags": [
+            {
+              "flag": "--account <account-id>",
+              "description": "Refresh only this account"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": [
+        "w8ro",
+        "quota"
+      ],
+      "description": "Inspect and refresh quota",
+      "usage": [
+        "w8ro quota <action> [arguments]"
+      ],
+      "flags": [],
+      "actions": [
+        {
+          "path": [
+            "w8ro",
+            "quota",
+            "show"
+          ],
+          "description": "Show cached quota",
+          "usage": [
+            "w8ro quota show [--json]"
+          ],
+          "flags": [
+            {
+              "flag": "--json",
+              "description": "Output JSON"
+            }
+          ]
+        },
+        {
+          "path": [
+            "w8ro",
+            "quota",
+            "refresh"
+          ],
+          "description": "Refresh account quota",
+          "usage": [
+            "w8ro quota refresh"
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "path": [
+        "w8ro",
+        "gateway"
+      ],
+      "description": "Run and inspect the gateway",
+      "usage": [
+        "w8ro gateway <action> [arguments]"
+      ],
+      "flags": [],
+      "actions": [
+        {
+          "path": [
+            "w8ro",
+            "gateway",
+            "serve"
+          ],
+          "description": "Run the gateway in the foreground",
+          "usage": [
+            "w8ro gateway serve"
+          ],
+          "flags": []
+        },
+        {
+          "path": [
+            "w8ro",
+            "gateway",
+            "status"
+          ],
+          "description": "Show gateway status",
+          "usage": [
+            "w8ro gateway status [--json]"
+          ],
+          "flags": [
+            {
+              "flag": "--json",
+              "description": "Output JSON"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": [
+        "w8ro",
+        "platform"
+      ],
+      "description": "Manage platform connections",
+      "usage": [
+        "w8ro platform <action> hermes|openclaw|opencode"
+      ],
+      "flags": [],
+      "actions": [
+        {
+          "path": [
+            "w8ro",
+            "platform",
+            "inspect"
+          ],
+          "description": "Inspect a platform connection",
+          "usage": [
+            "w8ro platform inspect hermes|openclaw|opencode"
+          ],
+          "flags": []
+        },
+        {
+          "path": [
+            "w8ro",
+            "platform",
+            "setup"
+          ],
+          "description": "Connect a platform",
+          "usage": [
+            "w8ro platform setup hermes|openclaw|opencode"
+          ],
+          "flags": []
+        },
+        {
+          "path": [
+            "w8ro",
+            "platform",
+            "status"
+          ],
+          "description": "Show platform connection status",
+          "usage": [
+            "w8ro platform status hermes|openclaw|opencode [--json]"
+          ],
+          "flags": [
+            {
+              "flag": "--json",
+              "description": "Output JSON"
+            }
+          ]
+        },
+        {
+          "path": [
+            "w8ro",
+            "platform",
+            "repair"
+          ],
+          "description": "Repair a platform connection",
+          "usage": [
+            "w8ro platform repair hermes|openclaw|opencode"
+          ],
+          "flags": []
+        },
+        {
+          "path": [
+            "w8ro",
+            "platform",
+            "remove"
+          ],
+          "description": "Disconnect a platform",
+          "usage": [
+            "w8ro platform remove hermes|openclaw|opencode"
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "path": [
+        "w8ro",
+        "service"
+      ],
+      "description": "Manage the service",
+      "usage": [
+        "w8ro service <action>"
+      ],
+      "flags": [],
+      "actions": [
+        {
+          "path": [
+            "w8ro",
+            "service",
+            "install"
+          ],
+          "description": "Install the managed service",
+          "usage": [
+            "w8ro service install"
+          ],
+          "flags": []
+        },
+        {
+          "path": [
+            "w8ro",
+            "service",
+            "start"
+          ],
+          "description": "Start the managed service",
+          "usage": [
+            "w8ro service start"
+          ],
+          "flags": []
+        },
+        {
+          "path": [
+            "w8ro",
+            "service",
+            "stop"
+          ],
+          "description": "Stop the managed service",
+          "usage": [
+            "w8ro service stop"
+          ],
+          "flags": []
+        },
+        {
+          "path": [
+            "w8ro",
+            "service",
+            "restart"
+          ],
+          "description": "Restart the managed service",
+          "usage": [
+            "w8ro service restart"
+          ],
+          "flags": []
+        },
+        {
+          "path": [
+            "w8ro",
+            "service",
+            "status"
+          ],
+          "description": "Show managed service status",
+          "usage": [
+            "w8ro service status"
+          ],
+          "flags": []
+        },
+        {
+          "path": [
+            "w8ro",
+            "service",
+            "uninstall"
+          ],
+          "description": "Uninstall the managed service",
+          "usage": [
+            "w8ro service uninstall"
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "path": [
+        "w8ro",
+        "doctor"
+      ],
+      "description": "Check the system, local state and updates",
+      "usage": [
+        "w8ro doctor [--json]"
+      ],
+      "flags": [
+        {
+          "flag": "--json",
+          "description": "Output JSON"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "path": [
+        "w8ro",
+        "version"
+      ],
+      "description": "Show version",
+      "usage": [
+        "w8ro version [--json]"
+      ],
+      "flags": [
+        {
+          "flag": "--json",
+          "description": "Output JSON"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "path": [
+        "w8ro",
+        "help"
+      ],
+      "description": "Show help",
+      "usage": [
+        "w8ro help [<command> [<action>]]"
+      ],
+      "flags": [],
+      "actions": []
+    }
+  ]
+}

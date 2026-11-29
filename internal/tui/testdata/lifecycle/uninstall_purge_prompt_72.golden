@@ -1,0 +1,64 @@
+mode: dark
+[1mw8ro[m v1.4.2 · uninstall
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+---
+Disconnect Hermes and OpenCode from w8ro? [Y/n] n
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+---
+Also delete your accounts and settings in ~/.w8ro? This cannot be undone. [y/N] n
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+mode: light
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+  [38;2;27;113;76m✓[m Will disconnect: Hermes and OpenCode
+---
+Disconnect Hermes and OpenCode from w8ro? [Y/n] n
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+  [38;2;27;113;76m✓[m Will disconnect: Hermes and OpenCode
+---
+Also delete your accounts and settings in ~/.w8ro? This cannot be undone. [y/N] n
+---
+[1;38;2;38;84;150mw8ro[m[38;2;92;100;112m v1.4.2 · uninstall[m
+  [38;2;27;113;76m✓[m Will disconnect: Hermes and OpenCode
+mode: nocolor
+w8ro v1.4.2 · uninstall
+---
+w8ro v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+---
+Disconnect Hermes and OpenCode from w8ro? [Y/n] n
+---
+w8ro v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+---
+Also delete your accounts and settings in ~/.w8ro? This cannot be undone. [y/N] n
+---
+w8ro v1.4.2 · uninstall
+  ✓ Will disconnect: Hermes and OpenCode
+mode: ascii
+[1mw8ro[m v1.4.2 - uninstall
+---
+[1mw8ro[m v1.4.2 - uninstall
+  [ok] Will disconnect: Hermes and OpenCode
+---
+Disconnect Hermes and OpenCode from w8ro? [Y/n] n
+---
+[1mw8ro[m v1.4.2 - uninstall
+  [ok] Will disconnect: Hermes and OpenCode
+---
+Also delete your accounts and settings in ~/.w8ro? This cannot be undone. [y/N] n
+---
+[1mw8ro[m v1.4.2 - uninstall
+  [ok] Will disconnect: Hermes and OpenCode
+mode: plain
+w8ro uninstall: Will disconnect: Hermes and OpenCode
+Disconnect Hermes and OpenCode from w8ro? [Y/n] n
+Also delete your accounts and settings in ~/.w8ro? This cannot be undone. [y/N] n

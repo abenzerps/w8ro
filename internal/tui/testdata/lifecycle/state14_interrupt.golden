@@ -1,0 +1,12 @@
+mode: dark
+[1mw8ro[m v1.4.2 · uninstall
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Disconnected Hermes and OpenCode
+---
+[1mw8ro[m v1.4.2 · uninstall
+  ✓ Disconnected Hermes and OpenCode
+  ! Interrupted; run 'w8ro uninstall' again to finish.
+mode: plain
+w8ro uninstall: Disconnected Hermes and OpenCode
+w8ro uninstall: warning: Interrupted; run 'w8ro uninstall' again to finish.

@@ -1,0 +1,21 @@
+mode: dark
+[1mw8ro[m v1.0.3 · update check
+---
+[1mw8ro[m v1.0.3 · update check
+
+  Next: run 'w8ro update' to upgrade.
+---
+[1mw8ro[m v1.0.3 · update check
+  ! Update available: v1.0.3 → v1.5.0
+
+  Next: run 'w8ro update' to upgrade.
+---
+[1mw8ro[m v1.0.3 · update check
+  ! Update available: v1.0.3 → v1.5.0
+  ! v1.0.3 is below the minimum supported version v1.4.0
+
+  Next: run 'w8ro update' to upgrade.
+mode: plain
+w8ro update check: warning: Update available: v1.0.3 -> v1.5.0
+w8ro update check: warning: v1.0.3 is below the minimum supported version v1.4.0
+w8ro update check: next: run 'w8ro update' to upgrade.
